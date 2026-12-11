@@ -1,0 +1,6 @@
+{
+  "name": "GOQii Corporate Challenge 2027",
+  "description": "International 30-day corporate movement campaign in partnership with Guinness World Records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
