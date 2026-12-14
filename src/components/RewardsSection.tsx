@@ -1,88 +1,83 @@
-import {ArrowRight, Trophy} from 'lucide-react';
-import {REWARD_TRACKS} from '../data/campaignData';
+import {ArrowRight} from 'lucide-react';
+import {REWARD_SHOWCASE} from '../data/campaignData';
+import {MediaFrame} from './MediaFrame';
+import {ImageMaskReveal, RevealBlock} from './MotionPrimitives';
 
 export function RewardsSection() {
   return (
     <section
       id="rewards"
-      className="border-t border-white/10 bg-[#080E1C] py-20 sm:py-24 lg:py-28"
+      className="border-t border-[#10152E]/10 bg-white py-20 sm:py-24 lg:py-28 text-[#25283A]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#FBBF24]">
+          <RevealBlock className="max-w-2xl">
+            <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
               05 · Rewards &amp; Recognition
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white [text-wrap:balance]">
-              ₹50 lakh+ in rewards and global recognition.
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
+              ₹50 lakh+ in rewards and global corporate recognition.
             </h2>
-          </div>
-          <p className="max-w-md text-sm sm:text-base leading-relaxed text-slate-300">
-            Designed to celebrate sustained daily commitment, standout corporate participation, and
-            collective milestones across the 30-day campaign.
-          </p>
+          </RevealBlock>
+          <RevealBlock delay={0.08} className="max-w-md">
+            <p className="text-sm sm:text-base leading-relaxed text-[#737787]">
+              Celebrating sustained daily commitment, standout corporate participation, and
+              collective milestones across the 30-day campaign.
+            </p>
+          </RevealBlock>
         </div>
 
-        {/* Highlight Banner + 2x2 Recognition Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Featured Pool Card */}
-          <div className="flex flex-col justify-between rounded-lg border border-amber-400/25 bg-gradient-to-br from-[#121A30] via-[#0B1222] to-[#1A1318] p-8 lg:col-span-5">
-            <div>
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-amber-400/30 bg-amber-400/10 text-[#FBBF24]">
-                <Trophy className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <p className="mt-6 text-xs font-semibold tracking-wider uppercase text-amber-300">
-                Campaign Reward Pool
-              </p>
-              <div className="mt-2 font-display text-5xl sm:text-6xl font-black tracking-tight text-white tabular-nums">
-                ₹50 Lakh+
-              </div>
-              <p className="mt-4 text-base leading-relaxed text-slate-300">
-                Rewards and formal recognition across participating organisations and consistent
-                step achievers throughout GOQii Corporate Challenge 2027.
-              </p>
-            </div>
+        {/* Light Product Showcase Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {REWARD_SHOWCASE.map((item, idx) => (
+            <RevealBlock key={item.index} delay={idx * 0.08} className="flex flex-col">
+              <ImageMaskReveal className="aspect-[4/3] overflow-hidden rounded-lg border border-[#10152E]/10 bg-[#F7F5EF] shadow-[0_20px_50px_-18px_rgba(16,21,46,0.16)]">
+                <MediaFrame
+                  src={item.imageSrc}
+                  alt={item.imageAlt}
+                  className="h-full w-full"
+                  imgClassName="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                  fallbackTitle={item.title}
+                />
+              </ImageMaskReveal>
 
-            <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-xs leading-relaxed text-slate-400">
-                Exact category allocations, milestone structures, and official recognition terms are
-                shared directly with registered corporate coordinators.
-              </p>
-              <a
-                href="#register"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#FF6B35] transition-colors hover:text-[#FF8559]"
-              >
-                <span>Register to receive the corporate prospectus</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* 4 Recognition Pillars */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-            {REWARD_TRACKS.map((track) => (
-              <div
-                key={track.index}
-                className="flex flex-col justify-between rounded-lg border border-white/10 bg-[#0B1222] p-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-display text-xs font-bold tracking-widest text-[#FF6B35] tabular-nums">
-                      {track.index}
-                    </span>
-                    <span className="text-xs font-medium text-amber-300/90">
-                      {track.highlight}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-xl font-bold text-white">{track.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
-                    {track.description}
-                  </p>
+              <div className="mt-6 flex-1">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#F47721]">
+                    {item.prizeLabel}
+                  </span>
+                  <span className="h-px flex-1 bg-[#F2B544]/40" aria-hidden="true" />
                 </div>
+                <h3 className="mt-2.5 font-display text-2xl font-extrabold tracking-tight text-[#10152E]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#737787]">
+                  {item.description}
+                </p>
               </div>
-            ))}
-          </div>
+            </RevealBlock>
+          ))}
         </div>
+
+        {/* Clean Summary Callout Strip on Warm Ivory */}
+        <RevealBlock className="mt-14 flex flex-col justify-between gap-6 rounded-lg border border-[#F2B544]/40 bg-[#F7F5EF] p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div>
+            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#D92D27]">
+              Campaign Incentive Pool · ₹50 Lakh+
+            </p>
+            <p className="mt-1.5 max-w-2xl text-sm sm:text-base text-[#25283A]">
+              Exact category allocations, milestone structures, and official recognition terms are
+              shared directly with registered corporate coordinators.
+            </p>
+          </div>
+          <a
+            href="#register"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#10152E] px-6 py-3 text-xs font-bold tracking-wider uppercase text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#182044] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10152E]"
+          >
+            <span>Request Rewards Prospectus</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </RevealBlock>
       </div>
     </section>
   );

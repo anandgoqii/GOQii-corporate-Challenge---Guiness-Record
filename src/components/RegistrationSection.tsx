@@ -1,6 +1,7 @@
 import {type FormEvent, useState} from 'react';
 import {CheckCircle2, RotateCcw} from 'lucide-react';
 import {INDUSTRY_OPTIONS, ORGANISATION_SIZE_OPTIONS} from '../data/campaignData';
+import {RevealBlock} from './MotionPrimitives';
 
 interface RegistrationFormState {
   organisationName: string;
@@ -104,103 +105,110 @@ export function RegistrationSection() {
     setErrors({});
   };
 
+  const inputBaseClass =
+    'mt-2 block w-full min-h-[44px] rounded-md border border-[#10152E]/15 bg-[#F7F5EF]/60 px-4 py-2.5 text-sm text-[#10152E] placeholder:text-[#737787]/70 transition-colors focus:border-[#F47721] focus:bg-white focus:outline-none';
+
   return (
     <section
       id="register"
-      className="border-t border-white/10 bg-[#060A14] py-20 sm:py-24 lg:py-28"
+      className="border-t border-[#10152E]/10 bg-[#F7F5EF] py-20 sm:py-24 lg:py-28 text-[#25283A]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left intro column */}
-          <div className="lg:col-span-5">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#FF6B35]">
+          <RevealBlock className="lg:col-span-5">
+            <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
               06 · Organisation Registration
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white [text-wrap:balance]">
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
               Register your organisation for 2027.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-slate-300">
+            <p className="mt-5 text-base leading-relaxed text-[#25283A]">
               Complete the corporate registration form to express interest for your workplace,
               nominate a primary coordinator, and prepare your teams for 30 days of movement.
             </p>
 
-            <div className="mt-8 space-y-5 border-t border-white/10 pt-8 text-sm text-slate-300">
+            <div className="mt-8 space-y-5 border-t border-[#10152E]/15 pt-8 text-sm">
               <div>
-                <h3 className="font-display text-base font-bold text-white">
+                <h3 className="font-display text-base font-bold text-[#10152E]">
                   What is included after registration
                 </h3>
-                <p className="mt-1.5 leading-relaxed text-slate-400">
+                <p className="mt-1.5 leading-relaxed text-[#737787]">
                   Registered coordinators receive official 2027 campaign dates, participation
                   guidelines, onboarding toolkits, and Guinness World Records attempt details.
                 </p>
               </div>
               <div>
-                <h3 className="font-display text-base font-bold text-white">
+                <h3 className="font-display text-base font-bold text-[#10152E]">
                   Front-end preview mode
                 </h3>
-                <p className="mt-1.5 leading-relaxed text-slate-400">
+                <p className="mt-1.5 leading-relaxed text-[#737787]">
                   This interface currently validates and previews your registration locally without
                   transmitting data to a live registration backend.
                 </p>
               </div>
             </div>
-          </div>
+          </RevealBlock>
 
-          {/* Right form / confirmation column */}
-          <div className="lg:col-span-7">
-            <div className="rounded-lg border border-white/10 bg-[#0B1222] p-6 sm:p-8 lg:p-10">
+          {/* Right crisp white form panel */}
+          <RevealBlock delay={0.08} className="lg:col-span-7">
+            <div className="rounded-lg border border-[#10152E]/10 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_-20px_rgba(16,21,46,0.12)]">
               {submittedRecord ? (
                 <div className="space-y-6" role="status" aria-live="polite">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-emerald-400/30 bg-emerald-500/10 text-emerald-400">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-emerald-600/20 bg-emerald-50 text-emerald-700">
                       <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold tracking-wider uppercase text-emerald-400">
+                      <p className="text-xs font-bold tracking-wider uppercase text-emerald-700">
                         Registration Preview Validated
                       </p>
-                      <h3 className="mt-1 font-display text-2xl font-extrabold text-white">
+                      <h3 className="mt-1 font-display text-2xl font-extrabold text-[#10152E]">
                         {submittedRecord.organisationName}
                       </h3>
-                      <p className="mt-2 text-sm text-slate-300">
+                      <p className="mt-2 text-sm text-[#737787]">
                         Your organisation details passed validation locally. No live backend is
                         connected in this preview build.
                       </p>
                     </div>
                   </div>
 
-                  <dl className="grid grid-cols-1 gap-4 border-y border-white/10 py-6 text-sm sm:grid-cols-2">
+                  <dl className="grid grid-cols-1 gap-4 border-y border-[#10152E]/10 py-6 text-sm sm:grid-cols-2">
                     <div>
-                      <dt className="text-slate-400">Coordinator</dt>
-                      <dd className="mt-1 font-semibold text-white">
+                      <dt className="text-[#737787]">Coordinator</dt>
+                      <dd className="mt-1 font-semibold text-[#10152E]">
                         {submittedRecord.coordinatorName}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400">Work Email</dt>
-                      <dd className="mt-1 font-semibold text-white">{submittedRecord.workEmail}</dd>
+                      <dt className="text-[#737787]">Work Email</dt>
+                      <dd className="mt-1 font-semibold text-[#10152E]">
+                        {submittedRecord.workEmail}
+                      </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400">Organisation Size</dt>
-                      <dd className="mt-1 font-semibold text-white">
+                      <dt className="text-[#737787]">Organisation Size</dt>
+                      <dd className="mt-1 font-semibold text-[#10152E]">
                         {submittedRecord.organisationSize}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400">Estimated Participants</dt>
-                      <dd className="mt-1 font-semibold text-white tabular-nums">
+                      <dt className="text-[#737787]">Estimated Participants</dt>
+                      <dd className="mt-1 font-semibold text-[#10152E] tabular-nums">
                         {Number(submittedRecord.estimatedParticipants).toLocaleString('en-IN')}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400">Primary Location</dt>
-                      <dd className="mt-1 font-semibold text-white">
+                      <dt className="text-[#737787]">Primary Location</dt>
+                      <dd className="mt-1 font-semibold text-[#10152E]">
                         {submittedRecord.cityCountry}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400">Industry</dt>
-                      <dd className="mt-1 font-semibold text-white">{submittedRecord.industry}</dd>
+                      <dt className="text-[#737787]">Industry</dt>
+                      <dd className="mt-1 font-semibold text-[#10152E]">
+                        {submittedRecord.industry}
+                      </dd>
                     </div>
                   </dl>
 
@@ -208,14 +216,14 @@ export function RegistrationSection() {
                     <button
                       type="button"
                       onClick={() => setSubmittedRecord(null)}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-white/20 px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-white transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#10152E]/20 px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-[#10152E] transition-colors hover:bg-[#F7F5EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10152E]"
                     >
                       Edit Details
                     </button>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#FF551A] px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-white transition-colors hover:bg-[#FF6B35] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#F47721] px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-white transition-colors hover:bg-[#E06512] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47721]"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" />
                       <span>Start Another Registration</span>
@@ -229,9 +237,9 @@ export function RegistrationSection() {
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="organisationName"
-                        className="block text-sm font-medium text-slate-200"
+                        className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Organisation Name <span className="text-[#FF6B35]">*</span>
+                        Organisation Name <span className="text-[#D92D27]">*</span>
                       </label>
                       <input
                         id="organisationName"
@@ -244,10 +252,10 @@ export function RegistrationSection() {
                           errors.organisationName ? 'organisationName-error' : undefined
                         }
                         placeholder="e.g., Horizon Global Technologies"
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF551A] focus:outline-none"
+                        className={inputBaseClass}
                       />
                       {errors.organisationName && (
-                        <p id="organisationName-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="organisationName-error" className="mt-1.5 text-xs text-[#D92D27]">
                           {errors.organisationName}
                         </p>
                       )}
@@ -255,8 +263,8 @@ export function RegistrationSection() {
 
                     {/* Industry */}
                     <div>
-                      <label htmlFor="industry" className="block text-sm font-medium text-slate-200">
-                        Industry / Sector <span className="text-[#FF6B35]">*</span>
+                      <label htmlFor="industry" className="block text-sm font-semibold text-[#10152E]">
+                        Industry / Sector <span className="text-[#D92D27]">*</span>
                       </label>
                       <select
                         id="industry"
@@ -265,7 +273,7 @@ export function RegistrationSection() {
                         onChange={(e) => handleChange('industry', e.target.value)}
                         aria-invalid={Boolean(errors.industry)}
                         aria-describedby={errors.industry ? 'industry-error' : undefined}
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white focus:border-[#FF551A] focus:outline-none"
+                        className={inputBaseClass}
                       >
                         <option value="">Select sector</option>
                         {INDUSTRY_OPTIONS.map((option) => (
@@ -275,7 +283,7 @@ export function RegistrationSection() {
                         ))}
                       </select>
                       {errors.industry && (
-                        <p id="industry-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="industry-error" className="mt-1.5 text-xs text-[#D92D27]">
                           {errors.industry}
                         </p>
                       )}
@@ -285,9 +293,9 @@ export function RegistrationSection() {
                     <div>
                       <label
                         htmlFor="organisationSize"
-                        className="block text-sm font-medium text-slate-200"
+                        className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Organisation Size <span className="text-[#FF6B35]">*</span>
+                        Organisation Size <span className="text-[#D92D27]">*</span>
                       </label>
                       <select
                         id="organisationSize"
@@ -298,7 +306,7 @@ export function RegistrationSection() {
                         aria-describedby={
                           errors.organisationSize ? 'organisationSize-error' : undefined
                         }
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white focus:border-[#FF551A] focus:outline-none"
+                        className={inputBaseClass}
                       >
                         <option value="">Select employee band</option>
                         {ORGANISATION_SIZE_OPTIONS.map((option) => (
@@ -308,7 +316,7 @@ export function RegistrationSection() {
                         ))}
                       </select>
                       {errors.organisationSize && (
-                        <p id="organisationSize-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="organisationSize-error" className="mt-1.5 text-xs text-[#D92D27]">
                           {errors.organisationSize}
                         </p>
                       )}
@@ -318,9 +326,9 @@ export function RegistrationSection() {
                     <div>
                       <label
                         htmlFor="cityCountry"
-                        className="block text-sm font-medium text-slate-200"
+                        className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Primary City &amp; Country <span className="text-[#FF6B35]">*</span>
+                        Primary City &amp; Country <span className="text-[#D92D27]">*</span>
                       </label>
                       <input
                         id="cityCountry"
@@ -331,10 +339,10 @@ export function RegistrationSection() {
                         aria-invalid={Boolean(errors.cityCountry)}
                         aria-describedby={errors.cityCountry ? 'cityCountry-error' : undefined}
                         placeholder="e.g., Bengaluru, India"
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF551A] focus:outline-none"
+                        className={inputBaseClass}
                       />
                       {errors.cityCountry && (
-                        <p id="cityCountry-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="cityCountry-error" className="mt-1.5 text-xs text-[#D92D27]">
                           {errors.cityCountry}
                         </p>
                       )}
@@ -344,9 +352,9 @@ export function RegistrationSection() {
                     <div>
                       <label
                         htmlFor="estimatedParticipants"
-                        className="block text-sm font-medium text-slate-200"
+                        className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Estimated Participating Employees <span className="text-[#FF6B35]">*</span>
+                        Estimated Participating Employees <span className="text-[#D92D27]">*</span>
                       </label>
                       <input
                         id="estimatedParticipants"
@@ -360,12 +368,12 @@ export function RegistrationSection() {
                           errors.estimatedParticipants ? 'estimatedParticipants-error' : undefined
                         }
                         placeholder="e.g., 500"
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white tabular-nums placeholder:text-slate-500 focus:border-[#FF551A] focus:outline-none"
+                        className={`${inputBaseClass} tabular-nums`}
                       />
                       {errors.estimatedParticipants && (
                         <p
                           id="estimatedParticipants-error"
-                          className="mt-1.5 text-xs text-rose-400"
+                          className="mt-1.5 text-xs text-[#D92D27]"
                         >
                           {errors.estimatedParticipants}
                         </p>
@@ -376,9 +384,9 @@ export function RegistrationSection() {
                     <div>
                       <label
                         htmlFor="coordinatorName"
-                        className="block text-sm font-medium text-slate-200"
+                        className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Coordinator Full Name <span className="text-[#FF6B35]">*</span>
+                        Coordinator Full Name <span className="text-[#D92D27]">*</span>
                       </label>
                       <input
                         id="coordinatorName"
@@ -391,10 +399,10 @@ export function RegistrationSection() {
                           errors.coordinatorName ? 'coordinatorName-error' : undefined
                         }
                         placeholder="Full name"
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF551A] focus:outline-none"
+                        className={inputBaseClass}
                       />
                       {errors.coordinatorName && (
-                        <p id="coordinatorName-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="coordinatorName-error" className="mt-1.5 text-xs text-[#D92D27]">
                           {errors.coordinatorName}
                         </p>
                       )}
@@ -404,9 +412,9 @@ export function RegistrationSection() {
                     <div>
                       <label
                         htmlFor="workEmail"
-                        className="block text-sm font-medium text-slate-200"
+                        className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Work Email <span className="text-[#FF6B35]">*</span>
+                        Work Email <span className="text-[#D92D27]">*</span>
                       </label>
                       <input
                         id="workEmail"
@@ -417,10 +425,10 @@ export function RegistrationSection() {
                         aria-invalid={Boolean(errors.workEmail)}
                         aria-describedby={errors.workEmail ? 'workEmail-error' : undefined}
                         placeholder="name@organisation.com"
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF551A] focus:outline-none"
+                        className={inputBaseClass}
                       />
                       {errors.workEmail && (
-                        <p id="workEmail-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="workEmail-error" className="mt-1.5 text-xs text-[#D92D27]">
                           {errors.workEmail}
                         </p>
                       )}
@@ -430,9 +438,9 @@ export function RegistrationSection() {
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="phoneNumber"
-                        className="block text-sm font-medium text-slate-200"
+                        className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Phone Number <span className="text-[#FF6B35]">*</span>
+                        Phone Number <span className="text-[#D92D27]">*</span>
                       </label>
                       <input
                         id="phoneNumber"
@@ -443,10 +451,10 @@ export function RegistrationSection() {
                         aria-invalid={Boolean(errors.phoneNumber)}
                         aria-describedby={errors.phoneNumber ? 'phoneNumber-error' : undefined}
                         placeholder="+91 98000 00000"
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white tabular-nums placeholder:text-slate-500 focus:border-[#FF551A] focus:outline-none"
+                        className={`${inputBaseClass} tabular-nums`}
                       />
                       {errors.phoneNumber && (
-                        <p id="phoneNumber-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="phoneNumber-error" className="mt-1.5 text-xs text-[#D92D27]">
                           {errors.phoneNumber}
                         </p>
                       )}
@@ -454,8 +462,9 @@ export function RegistrationSection() {
 
                     {/* Notes */}
                     <div className="sm:col-span-2">
-                      <label htmlFor="notes" className="block text-sm font-medium text-slate-200">
-                        Multi-City Locations or Notes <span className="text-slate-500">(Optional)</span>
+                      <label htmlFor="notes" className="block text-sm font-semibold text-[#10152E]">
+                        Multi-City Locations or Notes{' '}
+                        <span className="font-normal text-[#737787]">(Optional)</span>
                       </label>
                       <textarea
                         id="notes"
@@ -464,7 +473,7 @@ export function RegistrationSection() {
                         value={formData.notes}
                         onChange={(e) => handleChange('notes', e.target.value)}
                         placeholder="Share office locations or specific onboarding questions..."
-                        className="mt-2 block w-full rounded-md border border-white/15 bg-[#060A14] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF551A] focus:outline-none"
+                        className="mt-2 block w-full rounded-md border border-[#10152E]/15 bg-[#F7F5EF]/60 px-4 py-2.5 text-sm text-[#10152E] placeholder:text-[#737787]/70 transition-colors focus:border-[#F47721] focus:bg-white focus:outline-none"
                       />
                     </div>
                   </div>
@@ -477,28 +486,28 @@ export function RegistrationSection() {
                         checked={formData.consentAccepted}
                         onChange={(e) => handleChange('consentAccepted', e.target.checked)}
                         aria-invalid={Boolean(errors.consentAccepted)}
-                        className="mt-1 h-4 w-4 rounded border-white/25 bg-[#060A14] accent-[#FF551A]"
+                        className="mt-1 h-4 w-4 rounded border-[#10152E]/25 bg-white accent-[#F47721]"
                       />
-                      <span className="text-xs leading-relaxed text-slate-300">
+                      <span className="text-xs leading-relaxed text-[#737787]">
                         I confirm I am representing my organisation and understand this preview form
                         validates registration details locally without submitting to a live backend.
                       </span>
                     </label>
                     {errors.consentAccepted && (
-                      <p className="mt-1.5 text-xs text-rose-400">{errors.consentAccepted}</p>
+                      <p className="mt-1.5 text-xs text-[#D92D27]">{errors.consentAccepted}</p>
                     )}
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex w-full min-h-[48px] items-center justify-center rounded-md bg-[#FF551A] px-6 py-3.5 text-xs sm:text-sm font-bold tracking-wider uppercase text-white transition-colors duration-150 hover:bg-[#FF6B35] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                    className="inline-flex w-full min-h-[48px] items-center justify-center rounded-md bg-[#F47721] px-6 py-3.5 text-xs sm:text-sm font-bold tracking-wider uppercase text-white transition-colors duration-150 hover:bg-[#E06512] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47721]"
                   >
                     REGISTER YOUR ORGANISATION
                   </button>
                 </form>
               )}
             </div>
-          </div>
+          </RevealBlock>
         </div>
       </div>
     </section>

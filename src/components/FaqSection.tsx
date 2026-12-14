@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ChevronDown} from 'lucide-react';
 import {FAQ_ITEMS} from '../data/campaignData';
+import {RevealBlock} from './MotionPrimitives';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
@@ -12,19 +13,19 @@ export function FaqSection() {
   return (
     <section
       id="faqs"
-      className="border-t border-white/10 bg-[#080E1C] py-20 sm:py-24 lg:py-28"
+      className="border-t border-[#10152E]/10 bg-white py-20 sm:py-24 lg:py-28 text-[#25283A]"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-left sm:text-center">
-          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#FBBF24]">
+        <RevealBlock className="text-left sm:text-center">
+          <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
             07 · Frequently Asked Questions
           </p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white [text-wrap:balance]">
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
             Essential campaign answers.
           </h2>
-        </div>
+        </RevealBlock>
 
-        <div className="mt-12 divide-y divide-white/10 rounded-lg border border-white/10 bg-[#0B1222]">
+        <RevealBlock delay={0.08} className="mt-12 divide-y divide-[#10152E]/10 border-y border-[#10152E]/10">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -35,22 +36,22 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={`${item.id}-panel`}
                     onClick={() => handleToggle(item.id)}
-                    className="flex w-full min-h-[56px] items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-white/[0.03] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF551A]"
+                    className="flex w-full min-h-[60px] items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#F47721] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#F47721]"
                   >
-                    <span className="font-display text-base sm:text-lg font-bold text-white">
+                    <span className="font-display text-base sm:text-lg font-bold text-[#10152E]">
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180 text-[#FF6B35]' : ''
+                      className={`h-5 w-5 shrink-0 text-[#737787] transition-transform duration-150 ${
+                        isOpen ? 'rotate-180 text-[#F47721]' : ''
                       }`}
                       aria-hidden="true"
                     />
                   </button>
                 </h3>
                 {isOpen && (
-                  <div id={`${item.id}-panel`} className="px-6 pb-6 pt-1">
-                    <p className="text-sm sm:text-base leading-relaxed text-slate-300">
+                  <div id={`${item.id}-panel`} className="pb-6 pr-8 pt-1">
+                    <p className="text-sm sm:text-base leading-relaxed text-[#25283A]">
                       {item.answer}
                     </p>
                   </div>
@@ -58,7 +59,7 @@ export function FaqSection() {
               </div>
             );
           })}
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

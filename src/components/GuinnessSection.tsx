@@ -1,6 +1,7 @@
 import {Award, CheckCircle2, ShieldCheck} from 'lucide-react';
 import {CAMPAIGN_ASSETS} from '../data/campaignData';
 import {MediaFrame} from './MediaFrame';
+import {ImageMaskReveal, RevealBlock} from './MotionPrimitives';
 
 const VERIFICATION_POINTS = [
   {
@@ -27,64 +28,74 @@ export function GuinnessSection() {
   return (
     <section
       id="world-record"
-      className="border-t border-white/10 bg-[#060A14] py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-[#10152E] py-20 sm:py-24 lg:py-28 text-white"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Subtle gold illumination behind the official artwork */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/4 h-[420px] w-[420px] rounded-full bg-[#F2B544]/10 blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12">
-          {/* Left column: Commemorative imagery */}
+          {/* Left column: Guinness World Records Official Partnership Visual Reveal */}
           <div className="lg:col-span-5">
-            <div className="relative h-full min-h-[320px] overflow-hidden rounded-lg border border-amber-400/20 bg-[#0B1222]">
+            <ImageMaskReveal className="relative h-full min-h-[340px] overflow-hidden rounded-lg border border-[#F2B544]/30 bg-[#182044] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)]">
               <MediaFrame
                 src={CAMPAIGN_ASSETS.guinnessAttempt}
-                alt="Brushed gold and dark slate commemorative medallion illuminated by warm studio spotlight"
+                alt="Official commemorative championship medallion illuminated with subtle gold lighting"
                 className="h-full w-full"
                 imgClassName="h-full w-full object-cover object-center"
                 fallbackTitle="Guinness World Records Official Attempt"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#060A14]/85 via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#10152E] via-[#10152E]/35 to-transparent"
               />
-              <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="text-xs font-semibold tracking-wider uppercase text-[#FBBF24]">
-                  Official Record Attempt · 2027
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#F2B544]">
+                  GUINNESS WORLD RECORDS · OFFICIAL ATTEMPT
                 </p>
-                <p className="mt-1 text-sm text-slate-200">
-                  Built on verified participation across global organisations.
+                <p className="mt-1.5 text-sm leading-relaxed text-white/85">
+                  Built on verified participation across global organisations during the 2027
+                  campaign window.
                 </p>
               </div>
-            </div>
+            </ImageMaskReveal>
           </div>
 
           {/* Right column: Guinness World Records explanation */}
           <div className="flex flex-col justify-center lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#FBBF24]">
-              02 · Guinness World Records
-            </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white [text-wrap:balance]">
-              An official Guinness World Records attempt built together.
-            </h2>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-300">
-              In partnership with Guinness World Records, GOQii Corporate Challenge 2027 invites
-              organisations worldwide to take part in an official record attempt. Rather than a
-              finished claim, this is a live collective ambition—every verified corporate cohort
-              helps build the attempt from the ground up.
-            </p>
+            <RevealBlock>
+              <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F2B544]">
+                02 · Guinness World Records
+              </p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white [text-wrap:balance]">
+                An official Guinness World Records attempt built together.
+              </h2>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-white/80">
+                In partnership with Guinness World Records, GOQii Corporate Challenge 2027 invites
+                organisations worldwide to take part in an official record attempt. Rather than a
+                finished claim, this is a live collective ambition—every verified corporate cohort
+                helps build the attempt from the ground up.
+              </p>
+            </RevealBlock>
 
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {VERIFICATION_POINTS.map((point) => {
+              {VERIFICATION_POINTS.map((point, idx) => {
                 const Icon = point.icon;
                 return (
-                  <div
+                  <RevealBlock
                     key={point.title}
-                    className="rounded-lg border border-white/10 bg-[#0B1222] p-5"
+                    delay={idx * 0.08}
+                    className="rounded-lg border border-white/12 bg-[#182044]/75 p-5"
                   >
-                    <Icon className="h-5 w-5 text-[#FBBF24]" aria-hidden="true" />
+                    <Icon className="h-5 w-5 text-[#F2B544]" aria-hidden="true" />
                     <h3 className="mt-3 font-display text-base font-bold text-white">
                       {point.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{point.detail}</p>
-                  </div>
+                    <p className="mt-2 text-sm leading-relaxed text-white/70">{point.detail}</p>
+                  </RevealBlock>
                 );
               })}
             </div>

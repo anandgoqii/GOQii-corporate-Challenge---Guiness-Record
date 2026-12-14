@@ -3,21 +3,21 @@
 @theme {
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --color-navy-950: #060a14;
-  --color-navy-900: #0b1222;
-  --color-navy-800: #121c33;
-  --color-flame-500: #ff551a;
-  --color-flame-600: #e03e12;
-  --color-crimson-500: #e11d48;
-  --color-gold-400: #fbbf24;
-  --color-gold-500: #f59e0b;
+  --color-ivory: #f7f5ef;
+  --color-midnight: #10152e;
+  --color-deep-navy: #182044;
+  --color-campaign-orange: #f47721;
+  --color-record-red: #d92d27;
+  --color-gold: #f2b544;
+  --color-ink: #25283a;
+  --color-muted: #737787;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #060a14;
-    color: #f8fafc;
+    background-color: #f7f5ef;
+    color: #25283a;
     scroll-behavior: smooth;
   }
 
