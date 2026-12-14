@@ -1,6 +1,11 @@
-import {type FormEvent, useState} from 'react';
-import {CheckCircle2, RotateCcw} from 'lucide-react';
-import {INDUSTRY_OPTIONS, ORGANISATION_SIZE_OPTIONS} from '../data/campaignData';
+import {type FormEvent, useMemo, useState} from 'react';
+import {AlertCircle, Check, Copy, RotateCcw} from 'lucide-react';
+import {
+  CAMPAIGN_FACTS,
+  INDUSTRY_OPTIONS,
+  ORGANISATION_SIZE_OPTIONS,
+} from '../data/campaignData';
+import {CountdownClock} from './CountdownClock';
 import {RevealBlock} from './MotionPrimitives';
 
 interface RegistrationFormState {
@@ -34,7 +39,19 @@ const INITIAL_STATE: RegistrationFormState = {
 export function RegistrationSection() {
   const [formData, setFormData] = useState<RegistrationFormState>(INITIAL_STATE);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedRecord, setSubmittedRecord] = useState<RegistrationFormState | null>(null);
+  const [previewRecord, setPreviewRecord] = useState<RegistrationFormState | null>(null);
+  const [copiedInvite, setCopiedInvite] = useState(false);
+
+  const isEarlyBirdActive = useMemo(() => {
+    return Date.now() <= new Date(CAMPAIGN_FACTS.earlyBirdCutoffIso).getTime();
+  }, []);
+
+  const activeRatePerEmployee = isEarlyBirdActive
+    ? CAMPAIGN_FACTS.earlyBirdPrice
+    : CAMPAIGN_FACTS.standardPrice;
+
+  const participantCount = Number(formData.estimatedParticipants) || 0;
+  const estimatedSubtotal = participantCount > 0 ? participantCount * activeRatePerEmployee : 0;
 
   const validate = (data: RegistrationFormState): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -68,7 +85,7 @@ export function RegistrationSection() {
       nextErrors.estimatedParticipants = 'Enter a valid estimated participant count.';
     }
     if (!data.consentAccepted) {
-      nextErrors.consentAccepted = 'Please acknowledge the registration preview notice.';
+      nextErrors.consentAccepted = 'Please acknowledge the preview mode notice.';
     }
 
     return nextErrors;
@@ -96,13 +113,25 @@ export function RegistrationSection() {
       return;
     }
 
-    setSubmittedRecord(formData);
+    // Preview mode only: no live registration endpoint is configured.
+    setPreviewRecord(formData);
   };
 
   const handleReset = () => {
-    setSubmittedRecord(null);
+    setPreviewRecord(null);
     setFormData(INITIAL_STATE);
     setErrors({});
+  };
+
+  const handleCopyShareMessage = async () => {
+    const shareText = `Join ${CAMPAIGN_FACTS.name} (${CAMPAIGN_FACTS.challengeDates}) — 30 days, 10,000 steps a day, 1,00,000+ employees, ₹50 lakh+ prize pool, and an official Guinness World Records attempt. Registration: ${CAMPAIGN_FACTS.earlyBirdLabel} until ${CAMPAIGN_FACTS.earlyBirdDeadlineText}; ${CAMPAIGN_FACTS.standardLabel} from ${CAMPAIGN_FACTS.standardStartText}. Closes ${CAMPAIGN_FACTS.registrationCloseText}.`;
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setCopiedInvite(true);
+      window.setTimeout(() => setCopiedInvite(false), 2500);
+    } catch {
+      setCopiedInvite(false);
+    }
   };
 
   const inputBaseClass =
@@ -115,7 +144,7 @@ export function RegistrationSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left intro column */}
+          {/* Left intro & pricing column */}
           <RevealBlock className="lg:col-span-5">
             <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
               06 · Organisation Registration
@@ -124,51 +153,112 @@ export function RegistrationSection() {
               Register your organisation for 2027.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#25283A]">
-              Complete the corporate registration form to express interest for your workplace,
-              nominate a primary coordinator, and prepare your teams for 30 days of movement.
+              Challenge dates: <strong>{CAMPAIGN_FACTS.challengeDates}</strong>. Registrations close{' '}
+              <strong>{CAMPAIGN_FACTS.registrationCloseText}</strong>.
             </p>
 
-            <div className="mt-8 space-y-5 border-t border-[#10152E]/15 pt-8 text-sm">
-              <div>
-                <h3 className="font-display text-base font-bold text-[#10152E]">
-                  What is included after registration
-                </h3>
-                <p className="mt-1.5 leading-relaxed text-[#737787]">
-                  Registered coordinators receive official 2027 campaign dates, participation
-                  guidelines, onboarding toolkits, and Guinness World Records attempt details.
-                </p>
+            {/* Pricing Summary Card */}
+            <div className="mt-7 rounded-lg border border-[#10152E]/12 bg-white p-6 space-y-4">
+              <div className="flex items-baseline justify-between gap-4 border-b border-[#10152E]/10 pb-3">
+                <span className="text-xs font-bold tracking-wider uppercase text-[#F47721]">
+                  Until {CAMPAIGN_FACTS.earlyBirdDeadlineText}
+                </span>
+                <span className="font-display text-xl font-black text-[#10152E] tabular-nums">
+                  {CAMPAIGN_FACTS.earlyBirdLabel}
+                </span>
               </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-[#10152E]">
-                  Front-end preview mode
-                </h3>
-                <p className="mt-1.5 leading-relaxed text-[#737787]">
-                  This interface currently validates and previews your registration locally without
-                  transmitting data to a live registration backend.
-                </p>
+              <div className="flex items-baseline justify-between gap-4 border-b border-[#10152E]/10 pb-3">
+                <span className="text-xs font-bold tracking-wider uppercase text-[#737787]">
+                  From {CAMPAIGN_FACTS.standardStartText}
+                </span>
+                <span className="font-display text-xl font-black text-[#10152E] tabular-nums">
+                  {CAMPAIGN_FACTS.standardLabel}
+                </span>
               </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-xs font-bold tracking-wider uppercase text-[#D92D27]">
+                  Registration Closes
+                </span>
+                <span className="font-display text-base font-extrabold text-[#10152E]">
+                  {CAMPAIGN_FACTS.registrationCloseText}
+                </span>
+              </div>
+
+              {estimatedSubtotal > 0 && (
+                <div className="rounded-md border border-[#10152E]/10 bg-[#F7F5EF] p-4">
+                  <div className="flex items-baseline justify-between gap-2 text-sm">
+                    <span className="text-[#25283A]">
+                      Estimated fee ({participantCount.toLocaleString('en-IN')} × ₹
+                      {activeRatePerEmployee})
+                    </span>
+                    <span className="font-display text-lg font-black text-[#10152E] tabular-nums">
+                      ₹{estimatedSubtotal.toLocaleString('en-IN')} + GST
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6">
+              <CountdownClock variant="light" />
+            </div>
+
+            <div className="mt-6 flex flex-col gap-3 border-t border-[#10152E]/12 pt-6 text-sm">
+              <p className="font-semibold text-[#10152E]">Share with HR &amp; Leadership</p>
+              <p className="text-xs leading-relaxed text-[#737787]">
+                Share the 2027 dates, pricing, and ₹50 lakh+ prize pool overview with colleagues
+                evaluating participation.
+              </p>
+              <button
+                type="button"
+                onClick={handleCopyShareMessage}
+                className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-md border border-[#10152E]/20 bg-white px-4 py-2 text-xs font-bold tracking-wider uppercase text-[#10152E] transition-colors hover:bg-[#10152E] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10152E]"
+              >
+                {copiedInvite ? (
+                  <>
+                    <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                    <span>Campaign Summary Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                    <span>Copy Campaign Summary</span>
+                  </>
+                )}
+              </button>
             </div>
           </RevealBlock>
 
           {/* Right crisp white form panel */}
           <RevealBlock delay={0.08} className="lg:col-span-7">
             <div className="rounded-lg border border-[#10152E]/10 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_-20px_rgba(16,21,46,0.12)]">
-              {submittedRecord ? (
+              {/* Persistent Preview Mode Notice */}
+              <div className="mb-6 flex items-start gap-3 rounded-md border border-[#F2B544]/50 bg-[#F7F5EF] p-4 text-xs leading-relaxed text-[#25283A]">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F47721]" aria-hidden="true" />
+                <p>
+                  <strong>Preview Mode Active:</strong> No live registration backend endpoint is
+                  configured on this page. Form inputs are validated locally only—data is not saved
+                  to a server and confirmation emails are not sent.
+                </p>
+              </div>
+
+              {previewRecord ? (
                 <div className="space-y-6" role="status" aria-live="polite">
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-emerald-600/20 bg-emerald-50 text-emerald-700">
-                      <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+                  <div className="flex items-start gap-4 rounded-md border border-[#F2B544]/60 bg-[#F7F5EF] p-5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#F47721]/30 bg-white text-[#F47721]">
+                      <AlertCircle className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold tracking-wider uppercase text-emerald-700">
-                        Registration Preview Validated
+                      <p className="text-xs font-bold tracking-wider uppercase text-[#D92D27]">
+                        Preview Only — Not Submitted to Backend
                       </p>
                       <h3 className="mt-1 font-display text-2xl font-extrabold text-[#10152E]">
-                        {submittedRecord.organisationName}
+                        {previewRecord.organisationName}
                       </h3>
-                      <p className="mt-2 text-sm text-[#737787]">
-                        Your organisation details passed validation locally. No live backend is
-                        connected in this preview build.
+                      <p className="mt-2 text-sm leading-relaxed text-[#25283A]">
+                        Your details passed client-side form checks for preview. Because no live
+                        endpoint is connected, this registration has <strong>not</strong> been
+                        submitted, saved, or confirmed via email.
                       </p>
                     </div>
                   </div>
@@ -177,37 +267,41 @@ export function RegistrationSection() {
                     <div>
                       <dt className="text-[#737787]">Coordinator</dt>
                       <dd className="mt-1 font-semibold text-[#10152E]">
-                        {submittedRecord.coordinatorName}
+                        {previewRecord.coordinatorName}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#737787]">Work Email</dt>
                       <dd className="mt-1 font-semibold text-[#10152E]">
-                        {submittedRecord.workEmail}
+                        {previewRecord.workEmail}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#737787]">Organisation Size</dt>
                       <dd className="mt-1 font-semibold text-[#10152E]">
-                        {submittedRecord.organisationSize}
+                        {previewRecord.organisationSize}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#737787]">Estimated Participants</dt>
                       <dd className="mt-1 font-semibold text-[#10152E] tabular-nums">
-                        {Number(submittedRecord.estimatedParticipants).toLocaleString('en-IN')}
+                        {Number(previewRecord.estimatedParticipants).toLocaleString('en-IN')}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#737787]">Primary Location</dt>
                       <dd className="mt-1 font-semibold text-[#10152E]">
-                        {submittedRecord.cityCountry}
+                        {previewRecord.cityCountry}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#737787]">Industry</dt>
-                      <dd className="mt-1 font-semibold text-[#10152E]">
-                        {submittedRecord.industry}
+                      <dt className="text-[#737787]">Estimated Fee Tier</dt>
+                      <dd className="mt-1 font-semibold text-[#10152E] tabular-nums">
+                        ₹
+                        {(
+                          Number(previewRecord.estimatedParticipants) * activeRatePerEmployee
+                        ).toLocaleString('en-IN')}{' '}
+                        + GST (₹{activeRatePerEmployee}/employee)
                       </dd>
                     </div>
                   </dl>
@@ -215,10 +309,10 @@ export function RegistrationSection() {
                   <div className="flex flex-wrap items-center gap-4">
                     <button
                       type="button"
-                      onClick={() => setSubmittedRecord(null)}
+                      onClick={() => setPreviewRecord(null)}
                       className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#10152E]/20 px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-[#10152E] transition-colors hover:bg-[#F7F5EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10152E]"
                     >
-                      Edit Details
+                      Edit Form Details
                     </button>
                     <button
                       type="button"
@@ -226,7 +320,7 @@ export function RegistrationSection() {
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#F47721] px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-white transition-colors hover:bg-[#E06512] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47721]"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                      <span>Start Another Registration</span>
+                      <span>Clear Preview Form</span>
                     </button>
                   </div>
                 </div>
@@ -489,8 +583,11 @@ export function RegistrationSection() {
                         className="mt-1 h-4 w-4 rounded border-[#10152E]/25 bg-white accent-[#F47721]"
                       />
                       <span className="text-xs leading-relaxed text-[#737787]">
-                        I confirm I am representing my organisation and understand this preview form
-                        validates registration details locally without submitting to a live backend.
+                        I acknowledge the challenge dates ({CAMPAIGN_FACTS.challengeDates}), pricing
+                        terms ({CAMPAIGN_FACTS.earlyBirdLabel} until{' '}
+                        {CAMPAIGN_FACTS.earlyBirdDeadlineText}; {CAMPAIGN_FACTS.standardLabel} from{' '}
+                        {CAMPAIGN_FACTS.standardStartText}), and understand this form runs in
+                        preview mode with no live submission endpoint configured.
                       </span>
                     </label>
                     {errors.consentAccepted && (
@@ -502,7 +599,7 @@ export function RegistrationSection() {
                     type="submit"
                     className="inline-flex w-full min-h-[48px] items-center justify-center rounded-md bg-[#F47721] px-6 py-3.5 text-xs sm:text-sm font-bold tracking-wider uppercase text-white transition-colors duration-150 hover:bg-[#E06512] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47721]"
                   >
-                    REGISTER YOUR ORGANISATION
+                    PREVIEW ORGANISATION REGISTRATION
                   </button>
                 </form>
               )}

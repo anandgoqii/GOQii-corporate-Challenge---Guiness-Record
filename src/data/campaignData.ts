@@ -21,13 +21,20 @@ export interface BenefitItem {
   description: string;
 }
 
-export interface RewardShowcaseItem {
+export interface MarqueeReward {
   index: string;
-  title: string;
-  prizeLabel: string;
+  name: string;
+  label: string;
   description: string;
   imageSrc: string;
   imageAlt: string;
+}
+
+export interface SecondaryReward {
+  index: string;
+  name: string;
+  category: string;
+  description: string;
 }
 
 export interface FaqItem {
@@ -37,44 +44,66 @@ export interface FaqItem {
 }
 
 export const CAMPAIGN_ASSETS = {
+  brandLogo: '/assets/goqii_challenge_logo.webp',
   heroGlobal: '/src/assets/images/hero_global_movement_1796987112466.jpg',
-  heroGlobalVideo: '/assets/hero_global_movement.mp4',
+  heroGlobalVideo: '/assets/aistudio/Create_a_premium__cinematic_4K_b_43035171_VAl_f5a261fe.mp4',
   challengeWalkers: '/src/assets/images/challenge_city_walkers_1796987112361.jpg',
-  guinnessAttempt: '/src/assets/images/guinness_record_attempt_1796987112240.jpg',
+  guinnessAttempt: '/assets/guinness_world_records_attempt.png',
   howWalkTracking: '/src/assets/images/how_walk_tracking_1796987113056.jpg',
   whyTeamCulture: '/src/assets/images/why_team_culture_1796987112153.jpg',
-  rewardsTrophy: '/src/assets/images/rewards_championship_trophy_1796987948372.jpg',
-  rewardsWellnessKit: '/src/assets/images/rewards_wellness_kit_1796987948459.jpg',
-  rewardsMilestonePlaque: '/src/assets/images/rewards_milestone_plaque_1796987949920.jpg',
+  rewardSuv: '/src/assets/images/reward_suv_showcase_1797230737545.jpg',
+  rewardBullet: '/src/assets/images/reward_motorcycle_showcase_1797230737772.jpg',
+  rewardIphoneDuo: '/src/assets/images/reward_smartphone_duo_1797230739831.jpg',
+  rewardGold: '/src/assets/images/reward_gold_bullion_1797230737011.jpg',
+} as const;
+
+export const CAMPAIGN_FACTS = {
+  name: 'GOQii Corporate Challenge 2027',
+  durationDays: 30,
+  challengeDates: '1 February – 2 March 2027',
+  dailyStepTarget: '10,000 steps',
+  employeeTarget: '1,00,000+',
+  prizePool: '₹50 lakh+',
+  earlyBirdPrice: 79,
+  earlyBirdLabel: '₹79 per employee + GST',
+  earlyBirdDeadlineText: '20 December 2026',
+  earlyBirdCutoffIso: '2026-12-20T23:59:59+05:30',
+  standardPrice: 149,
+  standardLabel: '₹149 per employee + GST',
+  standardStartText: '21 December 2026',
+  registrationCloseText: '20 January 2027',
+  registrationCloseIso: '2027-01-20T23:59:59+05:30',
+  challengeStartIso: '2027-02-01T00:00:00+05:30',
 } as const;
 
 export const CHALLENGE_METRICS: ChallengeMetric[] = [
   {
-    value: '30',
-    label: 'Days',
-    detail: 'One unified 30-day international corporate challenge window.',
+    value: '30 DAYS',
+    label: '1 Feb – 2 Mar 2027',
+    detail: '30-day international corporate challenge running 1 February – 2 March 2027.',
     targetNumber: 30,
+    suffix: ' DAYS',
     format: 'plain',
   },
   {
     value: '10,000',
     label: 'Steps a Day',
-    detail: 'Daily movement benchmark built around an achievable everyday habit.',
+    detail: 'Daily 10,000-step target designed around a sustainable everyday walking habit.',
     targetNumber: 10000,
     format: 'en-US',
   },
   {
     value: '1,00,000+',
     label: 'Employees',
-    detail: 'Workplaces across regions walking toward a shared global milestone.',
+    detail: 'Organisations uniting 1,00,000+ employees in one collective movement.',
     targetNumber: 100000,
     suffix: '+',
     format: 'en-IN',
   },
   {
     value: '₹50 LAKH+',
-    label: 'Rewards',
-    detail: 'Substantial rewards and recognition across organisations and achievers.',
+    label: 'Prize Pool',
+    detail: 'Over ₹50 lakh+ in rewards across lucky draws, top prizes, and milestones.',
     targetNumber: 50,
     prefix: '₹',
     suffix: ' LAKH+',
@@ -86,23 +115,26 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
     title: 'REGISTER',
-    summary: 'Enrol your organisation and nominate a corporate challenge lead.',
+    summary:
+      'Enrol your organisation before registration closes on 20 January 2027.',
     outcome:
-      'Your workplace receives onboarding guidance, internal launch communication resources, and access details ahead of the 2027 campaign window.',
+      'Lock in ₹79 per employee + GST until 20 December 2026 (₹149 per employee + GST from 21 December 2026) and appoint your workplace coordinator.',
   },
   {
     number: '02',
     title: 'WALK',
-    summary: 'Rally employees around 10,000 steps a day for 30 consecutive days.',
+    summary:
+      'Complete 10,000 steps a day across the 30-day window from 1 February – 2 March 2027.',
     outcome:
-      'Teams across campuses, remote hubs, and international cities log daily movement through supported step-tracking workflows and shared progress boards.',
+      'Employees across offices, campuses, and remote locations walk daily and sync verified steps throughout the official challenge window.',
   },
   {
     number: '03',
     title: 'MAKE HISTORY',
-    summary: 'Contribute verified collective movement to an official record attempt.',
+    summary:
+      'Contribute verified collective steps to the official Guinness World Records attempt.',
     outcome:
-      'Combined organisational activity powers the official Guinness World Records attempt and qualifies top teams and participants for rewards and recognition.',
+      'Combined organisational activity powers the official record attempt and qualifies eligible participants for the ₹50 lakh+ prize pool.',
   },
 ];
 
@@ -111,82 +143,124 @@ export const ORGANISATION_BENEFITS: BenefitItem[] = [
     index: '01',
     title: 'Build a Daily Workplace Movement Habit',
     description:
-      'Turn individual health intentions into a shared 30-day workplace rhythm centred on 10,000 accessible steps a day.',
+      'Turn individual wellness goals into a shared 30-day corporate rhythm centred on 10,000 steps a day from 1 February – 2 March 2027.',
   },
   {
     index: '02',
     title: 'Unite Distributed & Multi-City Teams',
     description:
-      'Connect employees across offices, regions, and time zones around one common daily objective that every colleague can join.',
+      'Connect employees across offices, regions, and time zones around one common daily objective with accessible corporate pricing.',
   },
   {
     index: '03',
     title: 'Stand Behind a Historic Record Attempt',
     description:
-      'Give your workforce the shared pride of participating together in an official Guinness World Records attempt with GOQii.',
+      'Give your workforce the shared pride of taking part together in an official Guinness World Records attempt with GOQii.',
   },
 ];
 
-export const REWARD_SHOWCASE: RewardShowcaseItem[] = [
+export const MARQUEE_REWARDS: MarqueeReward[] = [
   {
     index: '01',
-    title: 'Corporate Leadership Honours',
-    prizeLabel: 'Top Participating Organisations',
+    name: 'SUV',
+    label: 'Lucky Draw',
     description:
-      'Organisations demonstrating standout workforce participation and sustained collective step momentum earn marquee recognition and championship honours.',
-    imageSrc: CAMPAIGN_ASSETS.rewardsTrophy,
-    imageAlt: 'Brushed gold and midnight navy corporate championship trophy on warm travertine stone',
+      'Grand lucky draw headline reward for eligible participants completing the challenge criteria.',
+    imageSrc: CAMPAIGN_ASSETS.rewardSuv,
+    imageAlt: 'Midnight navy luxury SUV parked on warm ivory stone studio floor',
   },
   {
     index: '02',
-    title: 'Consistency & Milestone Rewards',
-    prizeLabel: '₹50 Lakh+ Total Rewards Pool',
+    name: 'Royal Enfield Bullet',
+    label: 'First Prize',
     description:
-      'Employee achievers and internal cohorts who sustain their 10,000-step daily commitment across the 30-day journey qualify for rewards from the ₹50 lakh+ campaign pool.',
-    imageSrc: CAMPAIGN_ASSETS.rewardsWellnessKit,
-    imageAlt: 'Matte black fitness wearable band with brushed aluminium bottle and performance towel on warm stone',
+      'First prize reward recognising top individual performance during the 30-day challenge.',
+    imageSrc: CAMPAIGN_ASSETS.rewardBullet,
+    imageAlt: 'Classic black and chrome cruiser motorcycle on warm ivory studio floor',
   },
   {
     index: '03',
-    title: 'Official Attempt Commemoration',
-    prizeLabel: 'Guinness World Records Partnership',
+    name: 'iPhone Duo',
+    label: 'Second Prize',
     description:
-      'Organisations and employees joining the verified 30-day window stand part of the official Guinness World Records attempt narrative, subject to official adjudication.',
-    imageSrc: CAMPAIGN_ASSETS.rewardsMilestonePlaque,
-    imageAlt: 'Brushed gold medallion and dark navy glass monolith award in a linen presentation tray',
+      'Second prize dual flagship smartphone reward for standout challenge achievers.',
+    imageSrc: CAMPAIGN_ASSETS.rewardIphoneDuo,
+    imageAlt: 'Two titanium flagship smartphones resting on a warm travertine stone plinth',
   },
+  {
+    index: '04',
+    name: '10g Gold',
+    label: 'Third Prize',
+    description:
+      'Third prize 10g gold reward celebrating sustained daily step consistency.',
+    imageSrc: CAMPAIGN_ASSETS.rewardGold,
+    imageAlt: 'Gleaming 10g 24K gold bar resting on a midnight navy linen presentation tray',
+  },
+];
+
+export const ADDITIONAL_REWARDS: SecondaryReward[] = [
+  {
+    index: '05',
+    name: 'Marshall Speaker',
+    category: 'Challenge Reward',
+    description: 'Featured audio prize from the ₹50 lakh+ campaign reward pool.',
+  },
+  {
+    index: '06',
+    name: 'JBL Speaker',
+    category: 'Challenge Reward',
+    description: 'Portable audio prize awarded across campaign milestone winners.',
+  },
+  {
+    index: '07',
+    name: 'Treadmill',
+    category: 'Fitness Reward',
+    description: 'Home fitness hardware reward supporting year-round daily movement.',
+  },
+  {
+    index: '08',
+    name: 'Laptop',
+    category: 'Productivity Reward',
+    description: 'Workstation reward featured among the campaign’s ₹50 lakh+ prize pool.',
+  },
+];
+
+export const REWARD_TERMS: string[] = [
+  'All rewards form part of the ₹50 lakh+ prize pool for GOQii Corporate Challenge 2027 (1 February – 2 March 2027).',
+  'Eligibility for lucky draw (SUV), ranked prizes (Royal Enfield Bullet – First Prize, iPhone Duo – Second Prize, 10g Gold – Third Prize), and additional rewards (Marshall speaker, JBL speaker, Treadmill, Laptop) is governed by verified 10,000 daily step compliance and official challenge rules.',
+  'Product visuals are representational; exact reward specifications, tax deductions (TDS where applicable), and official adjudication criteria are subject to GOQii Corporate Challenge 2027 terms and conditions.',
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'What is the GOQii Corporate Challenge 2027?',
+    question: 'When does GOQii Corporate Challenge 2027 take place and what is the daily target?',
     answer:
-      'GOQii Corporate Challenge 2027 is an international 30-day corporate movement campaign bringing together 1,00,000+ employees across organisations to aim for 10,000 steps a day, backed by ₹50 lakh+ in rewards and an official Guinness World Records attempt.',
+      'The challenge runs for 30 days from 1 February – 2 March 2027. Participating employees aim for 10,000 steps a day as part of a collective global corporate target of 1,00,000+ employees.',
   },
   {
     id: 'faq-2',
-    question: 'Has the Guinness World Records title already been achieved?',
+    question: 'What is the registration pricing and when do registrations close?',
     answer:
-      'No. The 2027 edition is an official Guinness World Records attempt conducted in partnership with Guinness World Records. Any record title outcome depends on collective verified participation during the campaign window and formal adjudication.',
+      'Corporate registration is priced at ₹79 per employee + GST until 20 December 2026, and ₹149 per employee + GST from 21 December 2026 onwards. All organisation registrations close on 20 January 2027.',
   },
   {
     id: 'faq-3',
-    question: 'How does the 30-day, 10,000-steps-a-day format work?',
+    question: 'Has the Guinness World Records title already been achieved?',
     answer:
-      'Once an organisation is registered and onboarded for the 2027 campaign window, participating employees walk daily and log their steps toward a 10,000-steps-a-day goal over 30 days. Detailed step-syncing instructions and official campaign dates are shared with registered coordinators.',
+      'No. GOQii Corporate Challenge 2027 features an official Guinness World Records attempt in partnership with Guinness World Records. Any record outcome depends on verified collective participation during the 1 February – 2 March 2027 window and formal adjudication.',
   },
   {
     id: 'faq-4',
-    question: 'Can organisations with offices in multiple cities or countries participate?',
+    question: 'What rewards are included in the ₹50 lakh+ prize pool?',
     answer:
-      'Yes. The challenge is designed as an international corporate movement experience so distributed, hybrid, and multi-city workforces can participate together under one organisational banner.',
+      'The ₹50 lakh+ prize pool includes an SUV (Lucky draw), Royal Enfield Bullet (First prize), iPhone Duo (Second prize), 10g gold (Third prize), plus Marshall speaker, JBL speaker, Treadmill, Laptop, and additional campaign rewards subject to official terms and conditions.',
   },
   {
     id: 'faq-5',
-    question: 'What happens after we submit the organisation registration form?',
+    question: 'Does submitting the registration form here confirm or save our organisation’s entry?',
     answer:
-      'In this design preview, submitting the form validates and previews your organisation registration summary locally without sending data to a live backend. In the full production release, submissions will connect directly to the GOQii corporate onboarding team with official 2027 dates and participation terms.',
+      'No. This website currently runs in preview mode with no live registration backend endpoint configured. Submitting the form validates your details locally for preview only—no registration data is saved and no confirmation emails are sent.',
   },
 ];
 

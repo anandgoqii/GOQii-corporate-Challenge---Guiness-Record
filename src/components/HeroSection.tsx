@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {ArrowRight, ChevronDown} from 'lucide-react';
 import {useReducedMotion} from 'motion/react';
-import {CAMPAIGN_ASSETS, CHALLENGE_METRICS} from '../data/campaignData';
+import {CAMPAIGN_ASSETS, CAMPAIGN_FACTS, CHALLENGE_METRICS} from '../data/campaignData';
 import {MediaFrame} from './MediaFrame';
 import {HeroParallax} from './MotionPrimitives';
 
@@ -71,9 +71,13 @@ export function HeroSection() {
       {/* Main editorial focal container */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-16 pb-12 sm:px-6 sm:pt-24 sm:pb-14 lg:px-8 lg:pt-28 lg:pb-16">
         <div className="max-w-4xl">
-          {/* Unboxed typographic campaign kicker */}
+          {/* Unboxed typographic campaign kicker with exact campaign window */}
           <p className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium tracking-wide text-[#F2B544]">
             <span>GOQii Corporate Challenge 2027</span>
+            <span aria-hidden="true" className="text-white/35">
+              ·
+            </span>
+            <span className="text-white/95">{CAMPAIGN_FACTS.challengeDates}</span>
             <span aria-hidden="true" className="text-white/35">
               ·
             </span>
@@ -93,6 +97,23 @@ export function HeroSection() {
           <p className="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-white/85">
             Bring organisations together through 30 days of movement, shared ambition and a historic
             Guinness World Records attempt.
+          </p>
+
+          {/* Pricing & Registration Cutoff Line */}
+          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium text-white/80">
+            <span className="text-[#F2B544] font-semibold">
+              {CAMPAIGN_FACTS.earlyBirdLabel} until {CAMPAIGN_FACTS.earlyBirdDeadlineText}
+            </span>
+            <span aria-hidden="true" className="text-white/30">
+              ·
+            </span>
+            <span>
+              {CAMPAIGN_FACTS.standardLabel} from {CAMPAIGN_FACTS.standardStartText}
+            </span>
+            <span aria-hidden="true" className="text-white/30">
+              ·
+            </span>
+            <span>Registration closes {CAMPAIGN_FACTS.registrationCloseText}</span>
           </p>
 
           {/* Primary & Secondary CTAs */}

@@ -1,4 +1,5 @@
-import {CAMPAIGN_ASSETS, CHALLENGE_METRICS} from '../data/campaignData';
+import {CAMPAIGN_ASSETS, CAMPAIGN_FACTS, CHALLENGE_METRICS} from '../data/campaignData';
+import {CountdownClock} from './CountdownClock';
 import {MediaFrame} from './MediaFrame';
 import {AnimatedStatValue, ImageMaskReveal, RevealBlock} from './MotionPrimitives';
 
@@ -11,19 +12,19 @@ export function ChallengeSection() {
           <div className="flex flex-col justify-between lg:col-span-6">
             <RevealBlock>
               <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
-                01 · The Challenge
+                01 · The Challenge · {CAMPAIGN_FACTS.challengeDates}
               </p>
               <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
                 One shared daily commitment across every city.
               </h2>
               <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#25283A]">
-                Over 30 consecutive days, organisations unite their people around 10,000 steps a
-                day—mobilising 1,00,000+ employees worldwide in a collective movement fuelled by
-                ₹50 lakh+ in rewards and recognition.
+                Running from {CAMPAIGN_FACTS.challengeDates}, GOQii Corporate Challenge 2027 unites
+                organisations for 30 days around 10,000 steps a day—mobilising 1,00,000+ employees
+                worldwide in a collective movement backed by a ₹50 lakh+ prize pool.
               </p>
             </RevealBlock>
 
-            {/* 4 Large Editorial Statistic Blocks — warm ivory / clean white surface, dark typography, small orange highlights */}
+            {/* 4 Large Editorial Statistic Blocks — warm ivory surface, dark typography, small orange highlights */}
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 border-t border-[#10152E]/15 pt-8">
               {CHALLENGE_METRICS.map((item, idx) => (
                 <RevealBlock
@@ -66,7 +67,7 @@ export function ChallengeSection() {
               />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                 <p className="text-xs font-bold tracking-wider uppercase text-[#F2B544]">
-                  Collective Momentum · Global Workplaces
+                  {CAMPAIGN_FACTS.challengeDates} · Global Workplaces
                 </p>
                 <p className="mt-1.5 max-w-md text-sm sm:text-base font-medium text-white">
                   Every step logged by an employee adds directly to your organisation’s total and
@@ -76,6 +77,54 @@ export function ChallengeSection() {
             </ImageMaskReveal>
           </div>
         </div>
+
+        {/* Teaser Schedule, Countdown & Registration Pricing Strip */}
+        <RevealBlock className="mt-14 grid grid-cols-1 items-center gap-8 rounded-lg border border-[#10152E]/12 bg-white p-6 sm:p-8 lg:grid-cols-12 shadow-[0_18px_48px_-22px_rgba(16,21,46,0.14)]">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#F47721]">
+              Registration Windows &amp; Pricing
+            </p>
+            <h3 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#10152E]">
+              Secure early corporate pricing before 20 December 2026.
+            </h3>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="rounded-md border border-[#F47721]/35 bg-[#F7F5EF] p-4">
+                <p className="text-xs font-bold tracking-wider uppercase text-[#F47721]">
+                  Until {CAMPAIGN_FACTS.earlyBirdDeadlineText}
+                </p>
+                <p className="mt-1.5 font-display text-2xl font-black text-[#10152E] tabular-nums">
+                  ₹79
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-[#25283A]">per employee + GST</p>
+              </div>
+
+              <div className="rounded-md border border-[#10152E]/12 bg-[#F7F5EF]/60 p-4">
+                <p className="text-xs font-bold tracking-wider uppercase text-[#737787]">
+                  From {CAMPAIGN_FACTS.standardStartText}
+                </p>
+                <p className="mt-1.5 font-display text-2xl font-black text-[#10152E] tabular-nums">
+                  ₹149
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-[#25283A]">per employee + GST</p>
+              </div>
+
+              <div className="rounded-md border border-[#10152E]/12 bg-[#F7F5EF]/60 p-4">
+                <p className="text-xs font-bold tracking-wider uppercase text-[#D92D27]">
+                  Final Deadline
+                </p>
+                <p className="mt-1.5 font-display text-xl font-black text-[#10152E]">
+                  {CAMPAIGN_FACTS.registrationCloseText}
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-[#737787]">Registration closes</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <CountdownClock variant="light" />
+          </div>
+        </RevealBlock>
       </div>
     </section>
   );

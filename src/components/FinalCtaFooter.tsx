@@ -1,9 +1,12 @@
+import {useState} from 'react';
 import {ArrowRight} from 'lucide-react';
-import {CAMPAIGN_ASSETS} from '../data/campaignData';
+import {CAMPAIGN_ASSETS, CAMPAIGN_FACTS} from '../data/campaignData';
 import {MediaFrame} from './MediaFrame';
 import {RevealBlock} from './MotionPrimitives';
 
 export function FinalCtaFooter() {
+  const [footerLogoFailed, setFooterLogoFailed] = useState(false);
+
   return (
     <>
       {/* Section 9: Cinematic Dark Navy Final CTA */}
@@ -25,7 +28,7 @@ export function FinalCtaFooter() {
 
         <RevealBlock className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F2B544]">
-            GOQii Corporate Challenge 2027
+            {CAMPAIGN_FACTS.name} · {CAMPAIGN_FACTS.challengeDates}
           </p>
           <h2 className="mt-4 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-black leading-[0.98] tracking-tight text-white [text-wrap:balance]">
             DON&apos;T WATCH HISTORY.
@@ -33,8 +36,10 @@ export function FinalCtaFooter() {
             MAKE IT.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
-            30 days. 10,000 steps a day. 1,00,000+ employees. ₹50 lakh+ rewards. Register your
-            organisation to join the historic Guinness World Records attempt.
+            30 days ({CAMPAIGN_FACTS.challengeDates}). 10,000 steps a day. 1,00,000+ employees. ₹50
+            lakh+ prize pool. {CAMPAIGN_FACTS.earlyBirdLabel} until{' '}
+            {CAMPAIGN_FACTS.earlyBirdDeadlineText}; registration closes{' '}
+            {CAMPAIGN_FACTS.registrationCloseText}.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
@@ -54,52 +59,78 @@ export function FinalCtaFooter() {
         </RevealBlock>
       </section>
 
-      {/* Consistent Midnight Navy Footer */}
-      <footer className="border-t border-white/10 bg-[#10152E] py-12 text-white">
+      {/* Light Grey Footer with Official Brand Logo */}
+      <footer className="border-t border-[#10152E]/10 bg-[#F1F2F4] py-12 text-[#25283A]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
-              <p className="font-display text-base font-extrabold tracking-tight text-white">
-                GOQii Corporate Challenge 2027
-              </p>
-              <p className="mt-1 text-xs text-white/65">
-                In Partnership with Guinness World Records · Official Record Attempt
+              <a
+                href="#top"
+                className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F47721]"
+                aria-label="GOQii Corporate Challenge 2027 Home"
+              >
+                {footerLogoFailed ? (
+                  <span className="font-display text-base font-extrabold tracking-tight text-[#10152E]">
+                    {CAMPAIGN_FACTS.name}
+                  </span>
+                ) : (
+                  <img
+                    src={CAMPAIGN_ASSETS.brandLogo}
+                    alt="GOQii Corporate Challenge"
+                    referrerPolicy="no-referrer"
+                    onError={() => setFooterLogoFailed(true)}
+                    className="h-11 sm:h-12 w-auto object-contain"
+                  />
+                )}
+              </a>
+              <p className="mt-2.5 text-xs text-[#737787]">
+                {CAMPAIGN_FACTS.challengeDates} · In Partnership with Guinness World Records ·
+                Registration closes {CAMPAIGN_FACTS.registrationCloseText}
               </p>
             </div>
 
             <nav
               aria-label="Footer navigation"
-              className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/70"
+              className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-[#25283A]"
             >
-              <a href="#challenge" className="hover:text-white transition-colors">
+              <a href="#challenge" className="hover:text-[#F47721] transition-colors">
                 The Challenge
               </a>
-              <a href="#world-record" className="hover:text-white transition-colors">
+              <a href="#world-record" className="hover:text-[#F47721] transition-colors">
                 Guinness World Records
               </a>
-              <a href="#how-it-works" className="hover:text-white transition-colors">
+              <a href="#how-it-works" className="hover:text-[#F47721] transition-colors">
                 How It Works
               </a>
-              <a href="#why-participate" className="hover:text-white transition-colors">
+              <a href="#why-participate" className="hover:text-[#F47721] transition-colors">
                 Why Participate
               </a>
-              <a href="#rewards" className="hover:text-white transition-colors">
+              <a href="#rewards" className="hover:text-[#F47721] transition-colors">
                 Rewards
               </a>
-              <a href="#register" className="hover:text-white transition-colors">
+              <a href="#register" className="hover:text-[#F47721] transition-colors">
                 Register
               </a>
-              <a href="#faqs" className="hover:text-white transition-colors">
+              <a href="#faqs" className="hover:text-[#F47721] transition-colors">
                 FAQs
               </a>
             </nav>
           </div>
 
-          <div className="mt-8 border-t border-white/10 pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-white/50">
-            <p>© 2027 GOQii Corporate Challenge. All rights reserved.</p>
+          <div className="mt-8 border-t border-[#10152E]/12 pt-6 space-y-2 text-xs leading-relaxed text-[#737787]">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-[#25283A]">
+              <p>© 2027 GOQii Corporate Challenge. All rights reserved.</p>
+              <p>
+                Pricing: {CAMPAIGN_FACTS.earlyBirdLabel} until{' '}
+                {CAMPAIGN_FACTS.earlyBirdDeadlineText}; {CAMPAIGN_FACTS.standardLabel} from{' '}
+                {CAMPAIGN_FACTS.standardStartText}.
+              </p>
+            </div>
             <p>
-              Guinness World Records attempt subject to official participation benchmarks and
-              adjudication.
+              Disclaimer: GOQii Corporate Challenge 2027 features an official Guinness World Records
+              attempt subject to verified collective participation and formal adjudication. Rewards
+              from the ₹50 lakh+ prize pool are governed by official challenge rules and applicable
+              terms and conditions.
             </p>
           </div>
         </div>
