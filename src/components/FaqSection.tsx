@@ -1,13 +1,20 @@
 import {useState} from 'react';
 import {ChevronDown} from 'lucide-react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {FAQ_ITEMS} from '../data/campaignData';
 import {RevealBlock} from './MotionPrimitives';
 
 export function FaqSection() {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
+  const prefersReducedMotion = useReducedMotion();
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>(() => ({
+    [FAQ_ITEMS[0]?.id ?? '']: true,
+  }));
 
   const handleToggle = (id: string) => {
-    setOpenId((prev) => (prev === id ? null : id));
+    setOpenIds((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
   };
 
   return (
@@ -25,9 +32,12 @@ export function FaqSection() {
           </h2>
         </RevealBlock>
 
-        <RevealBlock delay={0.08} className="mt-12 divide-y divide-[#10152E]/10 border-y border-[#10152E]/10">
+        <RevealBlock
+          delay={0.08}
+          className="mt-12 divide-y divide-[#10152E]/10 border-y border-[#10152E]/10"
+        >
           {FAQ_ITEMS.map((item) => {
-            const isOpen = openId === item.id;
+            const isOpen = Boolean(openIds[item.id]);
             return (
               <div key={item.id}>
                 <h3>
@@ -42,20 +52,29 @@ export function FaqSection() {
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#737787] transition-transform duration-150 ${
+                      className={`h-5 w-5 shrink-0 text-[#737787] transition-transform duration-200 ${
                         isOpen ? 'rotate-180 text-[#F47721]' : ''
                       }`}
                       aria-hidden="true"
                     />
                   </button>
                 </h3>
-                {isOpen && (
-                  <div id={`${item.id}-panel`} className="pb-6 pr-8 pt-1">
-                    <p className="text-sm sm:text-base leading-relaxed text-[#25283A]">
-                      {item.answer}
-                    </p>
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`${item.id}-panel`}
+                      initial={prefersReducedMotion ? false : {opacity: 0, y: -4}}
+                      animate={{opacity: 1, y: 0}}
+                      exit={prefersReducedMotion ? undefined : {opacity: 0, y: -4}}
+                      transition={{duration: 0.18}}
+                      className="pb-6 pr-8 pt-1"
+                    >
+                      <p className="text-sm sm:text-base leading-relaxed text-[#25283A]">
+                        {item.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

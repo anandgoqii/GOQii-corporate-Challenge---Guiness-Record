@@ -6,36 +6,18 @@ interface TimeLeft {
   hours: number;
   minutes: number;
   seconds: number;
-  phaseLabel: string;
-  targetDateText: string;
+  isClosed: boolean;
 }
 
 function computeTimeLeft(nowMs: number): TimeLeft {
-  const earlyBirdEnd = new Date(CAMPAIGN_FACTS.earlyBirdCutoffIso).getTime();
-  const registrationClose = new Date(CAMPAIGN_FACTS.registrationCloseIso).getTime();
-  const challengeStart = new Date(CAMPAIGN_FACTS.challengeStartIso).getTime();
-
-  let targetMs = earlyBirdEnd;
-  let phaseLabel = 'Early Bird ₹79 + GST ends in';
-  let targetDateText: string = CAMPAIGN_FACTS.earlyBirdDeadlineText;
-
-  if (nowMs >= earlyBirdEnd && nowMs < registrationClose) {
-    targetMs = registrationClose;
-    phaseLabel = 'Registration closes in';
-    targetDateText = CAMPAIGN_FACTS.registrationCloseText;
-  } else if (nowMs >= registrationClose) {
-    targetMs = challengeStart;
-    phaseLabel = 'Challenge starts in';
-    targetDateText = '1 February 2027';
-  }
-
-  const diff = Math.max(0, targetMs - nowMs);
+  const closeMs = new Date(CAMPAIGN_FACTS.registrationCloseIso).getTime();
+  const diff = Math.max(0, closeMs - nowMs);
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const minutes = Math.floor((diff / (1000 * 60)) % 60);
   const seconds = Math.floor((diff / 1000) % 60);
 
-  return {days, hours, minutes, seconds, phaseLabel, targetDateText};
+  return {days, hours, minutes, seconds, isClosed: diff === 0};
 }
 
 interface CountdownClockProps {
@@ -46,9 +28,9 @@ export function CountdownClock({variant = 'light'}: CountdownClockProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => computeTimeLeft(Date.now()));
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setTimeLeft(computeTimeLeft(Date.now()));
-    }, 1000);
+    const sync = () => setTimeLeft(computeTimeLeft(Date.now()));
+    sync();
+    const interval = window.setInterval(sync, 1000);
     return () => window.clearInterval(interval);
   }, []);
 
@@ -71,10 +53,10 @@ export function CountdownClock({variant = 'light'}: CountdownClockProps) {
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#F47721]">
-          {timeLeft.phaseLabel}
+          {timeLeft.isClosed ? 'Registrations closed' : 'Registrations close in'}
         </span>
-        <span className={`text-xs font-medium ${isDark ? 'text-white/70' : 'text-[#737787]'}`}>
-          Deadline: {timeLeft.targetDateText}
+        <span className={`text-xs font-medium ${isDark ? 'text-white/75' : 'text-[#737787]'}`}>
+          {CAMPAIGN_FACTS.registrationCloseDetail}
         </span>
       </div>
 

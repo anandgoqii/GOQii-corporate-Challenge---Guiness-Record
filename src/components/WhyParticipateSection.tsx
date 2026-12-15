@@ -1,4 +1,4 @@
-import {CAMPAIGN_ASSETS, ORGANISATION_BENEFITS} from '../data/campaignData';
+import {CAMPAIGN_ASSETS, CAMPAIGN_FACTS, ORGANISATION_BENEFITS} from '../data/campaignData';
 import {MediaFrame} from './MediaFrame';
 import {ImageMaskReveal, RevealBlock} from './MotionPrimitives';
 
@@ -15,10 +15,10 @@ export function WhyParticipateSection() {
             <ImageMaskReveal className="relative aspect-[4/3] lg:aspect-[5/6] overflow-hidden rounded-lg border border-[#10152E]/10 shadow-[0_24px_60px_-20px_rgba(16,21,46,0.16)]">
               <MediaFrame
                 src={CAMPAIGN_ASSETS.whyTeamCulture}
-                alt="Multicultural corporate colleagues smiling together after a morning walk outside a modern glass office"
+                alt="Corporate colleagues smiling together after a morning walk outside a modern office building"
                 className="h-full w-full"
                 imgClassName="h-full w-full object-cover object-center"
-                fallbackTitle="Corporate teams walking together outside modern workplace"
+                fallbackTitle="Corporate teams walking together"
               />
               <div
                 aria-hidden="true"
@@ -26,29 +26,29 @@ export function WhyParticipateSection() {
               />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                 <p className="text-xs font-bold tracking-wider uppercase text-[#F2B544]">
-                  Workplace Culture in Motion
+                  {CAMPAIGN_FACTS.organisationsReach}
                 </p>
                 <p className="mt-1.5 max-w-md text-sm sm:text-base text-white">
                   Shared daily movement turns wellness from a solo resolution into collective team
-                  energy.
+                  energy across Indian workplaces.
                 </p>
               </div>
             </ImageMaskReveal>
           </div>
 
-          {/* Right column: Editorial composition with 3 concise benefit statements (no repetitive cards) */}
+          {/* Right column: Editorial composition with 3 concise benefit statements */}
           <div className="order-1 lg:order-2 lg:col-span-6">
             <RevealBlock>
               <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
                 04 · Why Participate
               </p>
               <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
-                Built for workplace momentum, unity, and international pride.
+                Built for workplace momentum, fairness, and pride across India.
               </h2>
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#25283A]">
-                Whether your teams operate from one headquarters or across international offices, a
-                unified 30-day step commitment creates visible camaraderie without barriers to
-                entry.
+                Whether your teams work from one campus or multiple Indian cities, joining{' '}
+                {CAMPAIGN_FACTS.organisationsReach} unites colleagues around a shared 30-day goal
+                and fair, size-averaged leaderboards.
               </p>
             </RevealBlock>
 

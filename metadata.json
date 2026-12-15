@@ -1,6 +1,6 @@
 {
-  "name": "GOQii Corporate Challenge 2027",
-  "description": "International 30-day corporate movement campaign in partnership with Guinness World Records.",
+  "name": "GOQii Corporate Challenge™ 2027",
+  "description": "30-day corporate movement challenge across 150+ organisations in India (1 Feb – 2 Mar 2027) and an official Guinness World Records™ attempt.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

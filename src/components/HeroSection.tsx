@@ -29,16 +29,16 @@ export function HeroSection() {
       id="top"
       className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden bg-[#10152E]"
     >
-      {/* Background looping video converted from hero visual with gentle parallax */}
+      {/* Background looping video with gentle parallax and poster fallback */}
       <HeroParallax className="absolute inset-0 z-0">
         {prefersReducedMotion || videoFailed ? (
           <MediaFrame
             src={CAMPAIGN_ASSETS.heroGlobal}
-            alt="Illuminated Earth with connected orange movement trails above corporate professionals walking across an illuminated city bridge"
+            alt="Corporate colleagues walking together at sunrise during GOQii Corporate Challenge™ 2027"
             loading="eager"
             className="h-full w-full"
             imgClassName="h-full w-full object-cover object-center opacity-80"
-            fallbackTitle="GOQii Corporate Challenge 2027 Global Movement"
+            fallbackTitle="GOQii Corporate Challenge™ 2027"
           />
         ) : (
           <video
@@ -71,9 +71,9 @@ export function HeroSection() {
       {/* Main editorial focal container */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-16 pb-12 sm:px-6 sm:pt-24 sm:pb-14 lg:px-8 lg:pt-28 lg:pb-16">
         <div className="max-w-4xl">
-          {/* Unboxed typographic campaign kicker with exact campaign window */}
+          {/* Unboxed typographic campaign kicker */}
           <p className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium tracking-wide text-[#F2B544]">
-            <span>GOQii Corporate Challenge 2027</span>
+            <span>{CAMPAIGN_FACTS.name}</span>
             <span aria-hidden="true" className="text-white/35">
               ·
             </span>
@@ -81,10 +81,10 @@ export function HeroSection() {
             <span aria-hidden="true" className="text-white/35">
               ·
             </span>
-            <span className="text-white/90">In Partnership with Guinness World Records</span>
+            <span className="text-white/90">{CAMPAIGN_FACTS.guinnessTagline}</span>
           </p>
 
-          {/* Hero display headline: main visual focus in pure crisp white */}
+          {/* Hero display headline */}
           <h1 className="font-display text-[clamp(2.65rem,6vw,5.25rem)] font-black leading-[0.95] tracking-tight text-white [text-wrap:balance]">
             ONE WORLD.
             <br />
@@ -95,25 +95,13 @@ export function HeroSection() {
 
           {/* Supporting copy */}
           <p className="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-white/85">
-            Bring organisations together through 30 days of movement, shared ambition and a historic
-            Guinness World Records attempt.
+            Bring {CAMPAIGN_FACTS.organisationsReach} together through 30 days of movement, shared
+            ambition and an official Guinness World Records™ attempt.
           </p>
 
-          {/* Pricing & Registration Cutoff Line */}
-          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium text-white/80">
-            <span className="text-[#F2B544] font-semibold">
-              {CAMPAIGN_FACTS.earlyBirdLabel} until {CAMPAIGN_FACTS.earlyBirdDeadlineText}
-            </span>
-            <span aria-hidden="true" className="text-white/30">
-              ·
-            </span>
-            <span>
-              {CAMPAIGN_FACTS.standardLabel} from {CAMPAIGN_FACTS.standardStartText}
-            </span>
-            <span aria-hidden="true" className="text-white/30">
-              ·
-            </span>
-            <span>Registration closes {CAMPAIGN_FACTS.registrationCloseText}</span>
+          {/* Clean single pricing line */}
+          <p className="mt-4 text-sm sm:text-base font-bold tracking-wide text-[#F2B544]">
+            {CAMPAIGN_FACTS.pricingLine}
           </p>
 
           {/* Primary & Secondary CTAs */}
