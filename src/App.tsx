@@ -18,6 +18,7 @@ import {RegistrationSection} from './components/RegistrationSection';
 import {ResourcesSection} from './components/ResourcesSection';
 import {RewardsSection} from './components/RewardsSection';
 import {SecurityPrivacySection} from './components/SecurityPrivacySection';
+import {VideoStorySection} from './components/VideoStorySection';
 import {WhyParticipateSection} from './components/WhyParticipateSection';
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
         <main>
           <HeroSection />
           <ChallengeSection />
+          <VideoStorySection />
           <GuinnessSection />
           <HowItWorksSection />
           <PlatformsSection />

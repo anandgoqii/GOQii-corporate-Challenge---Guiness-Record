@@ -8,50 +8,42 @@ export function FelicitationSection() {
   return (
     <section
       id="felicitation"
-      className="relative overflow-hidden bg-[#10152E] py-20 sm:py-24 lg:py-28 text-white"
+      className="relative overflow-hidden bg-[#10152E] py-20 sm:py-24 text-white"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-1/4 h-[380px] w-[380px] rounded-full bg-[#F2B544]/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 right-1/4 h-[360px] w-[360px] rounded-full bg-[#F2B544]/10 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <RevealBlock className="max-w-2xl">
+        <RevealBlock className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
             <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F2B544]">
-              Post-Challenge Felicitation
+              Post-Challenge Recognition
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white [text-wrap:balance]">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white [text-wrap:balance]">
               The Challenge Ends. Recognition Begins.
             </h2>
-          </RevealBlock>
-          <RevealBlock delay={0.08} className="max-w-md">
-            <p className="text-sm sm:text-base leading-relaxed text-white/75">
-              Once the 30-day step count closes on 2 March 2027, winning workplaces and champions
-              step onto the recognition stage.
-            </p>
-          </RevealBlock>
-        </div>
+          </div>
+          <p className="text-sm text-white/70">Grand Finale &amp; Workplace Honours</p>
+        </RevealBlock>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {FELICITATION_HIGHLIGHTS.map((item, idx) => {
             const Icon = FELICITATION_ICONS[idx % FELICITATION_ICONS.length];
             return (
               <RevealBlock
                 key={item.index}
                 delay={idx * 0.06}
-                className="rounded-lg border border-[#F2B544]/25 bg-[#182044]/80 p-6"
+                className="rounded-lg border border-[#F2B544]/25 bg-[#182044]/85 p-6"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-display text-xs font-black tracking-widest text-[#F2B544] tabular-nums">
-                    {item.index}
-                  </span>
-                  <Icon className="h-5 w-5 text-[#F2B544]" aria-hidden="true" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[#F2B544]/15 text-[#F2B544]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-extrabold leading-snug text-white">
+                <h3 className="mt-5 font-display text-lg font-extrabold leading-snug text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/75">{item.detail}</p>
+                <p className="mt-1.5 text-sm text-white/75">{item.detail}</p>
               </RevealBlock>
             );
           })}

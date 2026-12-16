@@ -1,9 +1,7 @@
 import {type FormEvent, useEffect, useState} from 'react';
 import {
   AlertCircle,
-  Check,
   CheckCircle2,
-  Copy,
   ExternalLink,
   Mail,
   MessageCircle,
@@ -58,7 +56,6 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedSuccess, setSubmittedSuccess] = useState<RegistrationFormState | null>(null);
   const [previewRecord, setPreviewRecord] = useState<RegistrationFormState | null>(null);
-  const [copiedInvite, setCopiedInvite] = useState(false);
 
   const liveDestinationReady = hasLiveRegistrationDestination();
 
@@ -161,7 +158,7 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
         setSubmittedSuccess(formData);
       } catch {
         setSubmitError(
-          'We could not submit your registration right now. Please try again or email corporatewellness@goqii.com.',
+          `We could not submit right now. Please try again or email ${CAMPAIGN_CONFIG.contactEmail}.`,
         );
       } finally {
         setIsSubmitting(false);
@@ -169,7 +166,7 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
       return;
     }
 
-    // No live endpoint configured yet: run strictly in preview mode without faking confirmation.
+    // Preview mode only while backend endpoint is unconfigured.
     setPreviewRecord(formData);
   };
 
@@ -181,67 +178,55 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
     setErrors({});
   };
 
-  const handleCopyShareMessage = async () => {
-    const shareText = `Join ${CAMPAIGN_FACTS.name} (${CAMPAIGN_FACTS.challengeDates}) — 30 days, 3,00,000 cumulative steps, ${CAMPAIGN_FACTS.organisationsReach}, ${CAMPAIGN_FACTS.prizePool}, and ${CAMPAIGN_FACTS.guinnessTagline}. ${CAMPAIGN_FACTS.pricingLine}.`;
-    try {
-      await navigator.clipboard.writeText(shareText);
-      setCopiedInvite(true);
-      window.setTimeout(() => setCopiedInvite(false), 2500);
-    } catch {
-      setCopiedInvite(false);
-    }
-  };
-
   const inputBaseClass =
     'mt-2 block w-full min-h-[44px] rounded-md border border-[#10152E]/15 bg-[#F7F5EF]/60 px-4 py-2.5 text-sm text-[#10152E] placeholder:text-[#737787]/70 transition-colors focus:border-[#F47721] focus:bg-white focus:outline-none';
 
   return (
     <section
       id="register"
-      className="border-t border-[#10152E]/10 bg-[#F7F5EF] py-20 sm:py-24 lg:py-28 text-[#25283A]"
+      className="border-t border-[#10152E]/10 bg-white py-20 sm:py-24 text-[#25283A]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left intro, pricing line, countdown, and contact channels */}
-          <RevealBlock className="lg:col-span-5">
-            <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
-              06 · Organisation Registration
-            </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
-              Register before {CAMPAIGN_FACTS.registrationCloseShort}.
-            </h2>
-            <p className="mt-4 font-display text-lg sm:text-xl font-black text-[#10152E]">
-              <span className="text-[#F47721]">{CAMPAIGN_FACTS.priceLabel}</span>
-              <span className="mx-2 text-[#10152E]/30">·</span>
-              <span>Registrations close {CAMPAIGN_FACTS.registrationCloseShort}</span>
-            </p>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#25283A]">
-              Challenge window: <strong>{CAMPAIGN_FACTS.challengeDates}</strong> (30 days ·
-              3,00,000 cumulative steps).
-            </p>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Concise Left Intro, Pricing, Countdown & Corporate Desk */}
+          <RevealBlock className="lg:col-span-5 space-y-6">
+            <div>
+              <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
+                06 · Registration
+              </p>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
+                Register Your Organisation.
+              </h2>
+              <p className="mt-3 text-base text-[#25283A]">
+                Enrol your workplace for {CAMPAIGN_FACTS.challengeDates} before the closing
+                deadline.
+              </p>
+              <p className="mt-4 font-display text-lg sm:text-xl font-black text-[#10152E]">
+                <span className="text-[#F47721]">{CAMPAIGN_FACTS.priceLabel}</span>
+                <span className="mx-2 text-[#10152E]/25">·</span>
+                <span>Closes {CAMPAIGN_FACTS.registrationCloseShort}</span>
+              </p>
+            </div>
 
             {estimatedSubtotal > 0 && (
-              <div className="mt-5 rounded-md border border-[#10152E]/12 bg-white px-5 py-4 text-sm">
+              <div className="rounded-md border border-[#10152E]/12 bg-white px-5 py-3.5 text-sm">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[#737787]">
-                    Estimated fee ({participantCount.toLocaleString('en-IN')} × ₹
+                    Estimated ({participantCount.toLocaleString('en-IN')} × ₹
                     {CAMPAIGN_FACTS.pricePerEmployee})
                   </span>
-                  <span className="font-display text-lg font-black text-[#10152E] tabular-nums">
+                  <span className="font-display text-base font-black text-[#10152E] tabular-nums">
                     ₹{estimatedSubtotal.toLocaleString('en-IN')} + GST
                   </span>
                 </div>
               </div>
             )}
 
-            <div className="mt-6">
-              <CountdownClock variant="light" />
-            </div>
+            <CountdownClock variant="light" />
 
-            {/* Direct Corporate Contact Options */}
-            <div className="mt-6 rounded-lg border border-[#10152E]/12 bg-white p-5 space-y-3">
+            <div className="rounded-lg border border-[#10152E]/12 bg-white p-5 space-y-3">
               <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#10152E]">
-                Corporate Desk Contact
+                Corporate Desk
               </p>
 
               <a
@@ -252,105 +237,53 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                 <span>{CAMPAIGN_CONFIG.contactEmail}</span>
               </a>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {CAMPAIGN_CONFIG.whatsappUrl ? (
-                  <a
-                    href={CAMPAIGN_CONFIG.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-emerald-700/25 bg-emerald-50 px-3 py-2 text-xs font-bold uppercase tracking-wider text-emerald-800 transition-colors hover:bg-emerald-100"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>WhatsApp</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    title="Configure VITE_WHATSAPP_URL to enable WhatsApp"
-                    className="flex min-h-[42px] cursor-not-allowed items-center justify-center gap-2 rounded-md border border-[#10152E]/12 bg-[#F7F5EF] px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#737787]"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>WhatsApp (Pending)</span>
-                  </button>
-                )}
+              {(CAMPAIGN_CONFIG.whatsappUrl || CAMPAIGN_CONFIG.contactPhone) && (
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {CAMPAIGN_CONFIG.whatsappUrl && (
+                    <a
+                      href={CAMPAIGN_CONFIG.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-emerald-700/25 bg-emerald-50 px-3 py-2 text-xs font-bold uppercase tracking-wider text-emerald-800 transition-colors hover:bg-emerald-100"
+                    >
+                      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                  )}
 
-                {CAMPAIGN_CONFIG.contactPhone ? (
-                  <a
-                    href={`tel:${CAMPAIGN_CONFIG.contactPhone}`}
-                    className="flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-[#10152E]/15 bg-[#F7F5EF] px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#10152E] transition-colors hover:border-[#F47721]"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-[#F47721]" aria-hidden="true" />
-                    <span>Call Desk</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    title="Configure VITE_CONTACT_PHONE to enable click-to-call"
-                    className="flex min-h-[42px] cursor-not-allowed items-center justify-center gap-2 rounded-md border border-[#10152E]/12 bg-[#F7F5EF] px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#737787]"
-                  >
-                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Call (Pending)</span>
-                  </button>
-                )}
-              </div>
-
-              {(!CAMPAIGN_CONFIG.whatsappUrl || !CAMPAIGN_CONFIG.contactPhone) && (
-                <p className="text-[11px] leading-relaxed text-[#737787]">
-                  Configure <code>VITE_WHATSAPP_URL</code> and <code>VITE_CONTACT_PHONE</code>{' '}
-                  with verified numbers before launch.
-                </p>
+                  {CAMPAIGN_CONFIG.contactPhone && (
+                    <a
+                      href={`tel:${CAMPAIGN_CONFIG.contactPhone}`}
+                      className="flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-[#10152E]/15 bg-[#F7F5EF] px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#10152E] transition-colors hover:border-[#F47721]"
+                    >
+                      <Phone className="h-4 w-4 shrink-0 text-[#F47721]" aria-hidden="true" />
+                      <span>Call Desk</span>
+                    </a>
+                  )}
+                </div>
               )}
-            </div>
-
-            <div className="mt-5 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={handleCopyShareMessage}
-                className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-md border border-[#10152E]/20 bg-white px-4 py-2 text-xs font-bold tracking-wider uppercase text-[#10152E] transition-colors hover:bg-[#10152E] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10152E]"
-              >
-                {copiedInvite ? (
-                  <>
-                    <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                    <span>Campaign Summary Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4" aria-hidden="true" />
-                    <span>Copy Campaign Summary</span>
-                  </>
-                )}
-              </button>
             </div>
           </RevealBlock>
 
-          {/* Right crisp white form panel */}
+          {/* Clean Registration Form Card */}
           <RevealBlock delay={0.08} className="lg:col-span-7">
             <div className="rounded-lg border border-[#10152E]/10 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_-20px_rgba(16,21,46,0.12)]">
-              {/* Preview Mode Warning if no backend endpoint is configured */}
               {!liveDestinationReady && (
-                <div className="mb-6 flex items-start gap-3 rounded-md border border-[#F2B544]/50 bg-[#F7F5EF] p-4 text-xs leading-relaxed text-[#25283A]">
+                <div className="mb-6 flex items-start gap-3 rounded-md border border-[#F2B544]/50 bg-[#F7F5EF] p-3.5 text-xs leading-relaxed text-[#25283A]">
                   <AlertCircle
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#F47721]"
                     aria-hidden="true"
                   />
                   <p>
-                    <strong>Preview Mode Active:</strong> No live Google Sheets endpoint (
-                    <code>VITE_REGISTRATION_ENDPOINT</code>) or Google Form URL (
-                    <code>VITE_GOOGLE_FORM_URL</code>) is configured yet. Form details are
-                    validated locally only and are not saved or emailed.
+                    <strong>Preview Mode:</strong> Entries validate locally until the live
+                    registration endpoint is linked; details are not transmitted or saved yet.
                   </p>
                 </div>
               )}
 
               {CAMPAIGN_CONFIG.googleFormUrl && !CAMPAIGN_CONFIG.registrationEndpoint && (
                 <div className="mb-6 flex flex-col gap-3 rounded-md border border-[#10152E]/15 bg-[#F7F5EF] p-4 text-xs sm:flex-row sm:items-center sm:justify-between">
-                  <span className="text-[#25283A]">
-                    Prefer direct submission via the official Google Form?
-                  </span>
+                  <span className="text-[#25283A]">Submit directly via Google Form:</span>
                   <a
                     href={CAMPAIGN_CONFIG.googleFormUrl}
                     target="_blank"
@@ -377,9 +310,8 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                       <h3 className="mt-1 font-display text-2xl font-extrabold text-[#10152E]">
                         {submittedSuccess.organisationName}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#25283A]">
-                        Your organisation registration has been received and confirmed by the
-                        registration endpoint.
+                      <p className="mt-2 text-sm text-[#25283A]">
+                        Your organisation registration has been accepted by the server.
                       </p>
                     </div>
                   </div>
@@ -395,95 +327,81 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
               ) : previewRecord ? (
                 <div className="space-y-6" role="status" aria-live="polite">
                   <div className="flex items-start gap-4 rounded-md border border-[#F2B544]/60 bg-[#F7F5EF] p-5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#F47721]/30 bg-white text-[#F47721]">
-                      <AlertCircle className="h-6 w-6" aria-hidden="true" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#F47721]/30 bg-white text-[#F47721]">
+                      <AlertCircle className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-xs font-bold tracking-wider uppercase text-[#D92D27]">
-                        Preview Only — Not Submitted to Backend
+                        Preview Validation Passed — Not Submitted
                       </p>
-                      <h3 className="mt-1 font-display text-2xl font-extrabold text-[#10152E]">
+                      <h3 className="mt-1 font-display text-xl font-extrabold text-[#10152E]">
                         {previewRecord.organisationName}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#25283A]">
-                        Your entries passed local validation for preview. No backend endpoint is
-                        configured yet—so this registration has <strong>not</strong> been saved,
-                        submitted, or emailed. Please contact{' '}
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#25283A]">
+                        Form entries are valid in Preview Mode and have not been saved yet. Reach{' '}
                         <a
                           href={`mailto:${CAMPAIGN_CONFIG.contactEmail}`}
                           className="font-semibold text-[#F47721] underline"
                         >
                           {CAMPAIGN_CONFIG.contactEmail}
                         </a>{' '}
-                        to complete onboarding while the endpoint is being linked.
+                        to onboard directly.
                       </p>
                     </div>
                   </div>
 
-                  <dl className="grid grid-cols-1 gap-4 border-y border-[#10152E]/10 py-6 text-sm sm:grid-cols-2">
+                  <dl className="grid grid-cols-1 gap-4 border-y border-[#10152E]/10 py-5 text-sm sm:grid-cols-2">
                     <div>
                       <dt className="text-[#737787]">Coordinator</dt>
-                      <dd className="mt-1 font-semibold text-[#10152E]">
+                      <dd className="mt-0.5 font-semibold text-[#10152E]">
                         {previewRecord.coordinatorName}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[#737787]">Work Email</dt>
-                      <dd className="mt-1 font-semibold text-[#10152E]">
+                      <dd className="mt-0.5 font-semibold text-[#10152E]">
                         {previewRecord.workEmail}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#737787]">Organisation Size</dt>
-                      <dd className="mt-1 font-semibold text-[#10152E]">
-                        {previewRecord.organisationSize}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[#737787]">Estimated Participants</dt>
-                      <dd className="mt-1 font-semibold text-[#10152E] tabular-nums">
+                      <dt className="text-[#737787]">Participants</dt>
+                      <dd className="mt-0.5 font-semibold text-[#10152E] tabular-nums">
                         {Number(previewRecord.estimatedParticipants).toLocaleString('en-IN')}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#737787]">Primary City</dt>
-                      <dd className="mt-1 font-semibold text-[#10152E]">
-                        {previewRecord.cityCountry}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[#737787]">Estimated Amount (Excl. GST)</dt>
-                      <dd className="mt-1 font-semibold text-[#10152E] tabular-nums">
+                      <dt className="text-[#737787]">Estimated Fee (Excl. GST)</dt>
+                      <dd className="mt-0.5 font-semibold text-[#10152E] tabular-nums">
                         ₹
                         {(
                           Number(previewRecord.estimatedParticipants) *
                           CAMPAIGN_FACTS.pricePerEmployee
                         ).toLocaleString('en-IN')}{' '}
-                        + GST (₹{CAMPAIGN_FACTS.pricePerEmployee}/employee)
+                        + GST
                       </dd>
                     </div>
                   </dl>
 
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setPreviewRecord(null)}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#10152E]/20 px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-[#10152E] transition-colors hover:bg-[#F7F5EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10152E]"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#10152E]/20 px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-[#10152E] transition-colors hover:bg-[#F7F5EF]"
                     >
-                      Edit Form Details
+                      Edit Details
                     </button>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#F47721] px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-white transition-colors hover:bg-[#E06512] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47721]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#F47721] px-5 py-2.5 text-xs font-bold tracking-wider uppercase text-white transition-colors hover:bg-[#E06512]"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                      <span>Clear Preview Form</span>
+                      <span>Reset Form</span>
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   {submitError && (
                     <div
                       role="alert"
@@ -493,8 +411,7 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {/* Organisation Name */}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="organisationName"
@@ -509,23 +426,17 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         value={formData.organisationName}
                         onChange={(e) => handleChange('organisationName', e.target.value)}
                         aria-invalid={Boolean(errors.organisationName)}
-                        aria-describedby={
-                          errors.organisationName ? 'organisationName-error' : undefined
-                        }
                         placeholder="e.g., Horizon Technologies India"
                         className={inputBaseClass}
                       />
                       {errors.organisationName && (
-                        <p id="organisationName-error" className="mt-1.5 text-xs text-[#D92D27]">
-                          {errors.organisationName}
-                        </p>
+                        <p className="mt-1 text-xs text-[#D92D27]">{errors.organisationName}</p>
                       )}
                     </div>
 
-                    {/* Industry */}
                     <div>
                       <label htmlFor="industry" className="block text-sm font-semibold text-[#10152E]">
-                        Industry / Sector <span className="text-[#D92D27]">*</span>
+                        Industry <span className="text-[#D92D27]">*</span>
                       </label>
                       <select
                         id="industry"
@@ -533,7 +444,6 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         value={formData.industry}
                         onChange={(e) => handleChange('industry', e.target.value)}
                         aria-invalid={Boolean(errors.industry)}
-                        aria-describedby={errors.industry ? 'industry-error' : undefined}
                         className={inputBaseClass}
                       >
                         <option value="">Select sector</option>
@@ -544,13 +454,10 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         ))}
                       </select>
                       {errors.industry && (
-                        <p id="industry-error" className="mt-1.5 text-xs text-[#D92D27]">
-                          {errors.industry}
-                        </p>
+                        <p className="mt-1 text-xs text-[#D92D27]">{errors.industry}</p>
                       )}
                     </div>
 
-                    {/* Organisation Size */}
                     <div>
                       <label
                         htmlFor="organisationSize"
@@ -564,9 +471,6 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         value={formData.organisationSize}
                         onChange={(e) => handleChange('organisationSize', e.target.value)}
                         aria-invalid={Boolean(errors.organisationSize)}
-                        aria-describedby={
-                          errors.organisationSize ? 'organisationSize-error' : undefined
-                        }
                         className={inputBaseClass}
                       >
                         <option value="">Select employee band</option>
@@ -577,13 +481,10 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         ))}
                       </select>
                       {errors.organisationSize && (
-                        <p id="organisationSize-error" className="mt-1.5 text-xs text-[#D92D27]">
-                          {errors.organisationSize}
-                        </p>
+                        <p className="mt-1 text-xs text-[#D92D27]">{errors.organisationSize}</p>
                       )}
                     </div>
 
-                    {/* Primary City */}
                     <div>
                       <label
                         htmlFor="cityCountry"
@@ -598,24 +499,20 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         value={formData.cityCountry}
                         onChange={(e) => handleChange('cityCountry', e.target.value)}
                         aria-invalid={Boolean(errors.cityCountry)}
-                        aria-describedby={errors.cityCountry ? 'cityCountry-error' : undefined}
                         placeholder="e.g., Bengaluru"
                         className={inputBaseClass}
                       />
                       {errors.cityCountry && (
-                        <p id="cityCountry-error" className="mt-1.5 text-xs text-[#D92D27]">
-                          {errors.cityCountry}
-                        </p>
+                        <p className="mt-1 text-xs text-[#D92D27]">{errors.cityCountry}</p>
                       )}
                     </div>
 
-                    {/* Estimated Participating Employees */}
                     <div>
                       <label
                         htmlFor="estimatedParticipants"
                         className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Estimated Participating Employees <span className="text-[#D92D27]">*</span>
+                        Estimated Employees <span className="text-[#D92D27]">*</span>
                       </label>
                       <input
                         id="estimatedParticipants"
@@ -625,29 +522,22 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         value={formData.estimatedParticipants}
                         onChange={(e) => handleChange('estimatedParticipants', e.target.value)}
                         aria-invalid={Boolean(errors.estimatedParticipants)}
-                        aria-describedby={
-                          errors.estimatedParticipants ? 'estimatedParticipants-error' : undefined
-                        }
                         placeholder="e.g., 500"
                         className={`${inputBaseClass} tabular-nums`}
                       />
                       {errors.estimatedParticipants && (
-                        <p
-                          id="estimatedParticipants-error"
-                          className="mt-1.5 text-xs text-[#D92D27]"
-                        >
+                        <p className="mt-1 text-xs text-[#D92D27]">
                           {errors.estimatedParticipants}
                         </p>
                       )}
                     </div>
 
-                    {/* Coordinator Full Name */}
                     <div>
                       <label
                         htmlFor="coordinatorName"
                         className="block text-sm font-semibold text-[#10152E]"
                       >
-                        Coordinator Full Name <span className="text-[#D92D27]">*</span>
+                        Coordinator Name <span className="text-[#D92D27]">*</span>
                       </label>
                       <input
                         id="coordinatorName"
@@ -656,20 +546,14 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         value={formData.coordinatorName}
                         onChange={(e) => handleChange('coordinatorName', e.target.value)}
                         aria-invalid={Boolean(errors.coordinatorName)}
-                        aria-describedby={
-                          errors.coordinatorName ? 'coordinatorName-error' : undefined
-                        }
                         placeholder="Full name"
                         className={inputBaseClass}
                       />
                       {errors.coordinatorName && (
-                        <p id="coordinatorName-error" className="mt-1.5 text-xs text-[#D92D27]">
-                          {errors.coordinatorName}
-                        </p>
+                        <p className="mt-1 text-xs text-[#D92D27]">{errors.coordinatorName}</p>
                       )}
                     </div>
 
-                    {/* Work Email */}
                     <div>
                       <label
                         htmlFor="workEmail"
@@ -684,18 +568,14 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         value={formData.workEmail}
                         onChange={(e) => handleChange('workEmail', e.target.value)}
                         aria-invalid={Boolean(errors.workEmail)}
-                        aria-describedby={errors.workEmail ? 'workEmail-error' : undefined}
                         placeholder="name@organisation.com"
                         className={inputBaseClass}
                       />
                       {errors.workEmail && (
-                        <p id="workEmail-error" className="mt-1.5 text-xs text-[#D92D27]">
-                          {errors.workEmail}
-                        </p>
+                        <p className="mt-1 text-xs text-[#D92D27]">{errors.workEmail}</p>
                       )}
                     </div>
 
-                    {/* Mobile Number */}
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="phoneNumber"
@@ -710,36 +590,30 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         value={formData.phoneNumber}
                         onChange={(e) => handleChange('phoneNumber', e.target.value)}
                         aria-invalid={Boolean(errors.phoneNumber)}
-                        aria-describedby={errors.phoneNumber ? 'phoneNumber-error' : undefined}
                         placeholder="+91 98000 00000"
                         className={`${inputBaseClass} tabular-nums`}
                       />
                       {errors.phoneNumber && (
-                        <p id="phoneNumber-error" className="mt-1.5 text-xs text-[#D92D27]">
-                          {errors.phoneNumber}
-                        </p>
+                        <p className="mt-1 text-xs text-[#D92D27]">{errors.phoneNumber}</p>
                       )}
                     </div>
 
-                    {/* Notes */}
                     <div className="sm:col-span-2">
                       <label htmlFor="notes" className="block text-sm font-semibold text-[#10152E]">
-                        Office Locations or Notes{' '}
-                        <span className="font-normal text-[#737787]">(Optional)</span>
+                        Notes <span className="font-normal text-[#737787]">(Optional)</span>
                       </label>
                       <textarea
                         id="notes"
                         name="notes"
-                        rows={3}
+                        rows={2}
                         value={formData.notes}
                         onChange={(e) => handleChange('notes', e.target.value)}
-                        placeholder="Share office locations across India or onboarding questions..."
+                        placeholder="Office locations or onboarding questions..."
                         className="mt-2 block w-full rounded-md border border-[#10152E]/15 bg-[#F7F5EF]/60 px-4 py-2.5 text-sm text-[#10152E] placeholder:text-[#737787]/70 transition-colors focus:border-[#F47721] focus:bg-white focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  {/* Consent */}
                   <div>
                     <label className="flex items-start gap-3 cursor-pointer">
                       <input
@@ -750,13 +624,13 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                         className="mt-1 h-4 w-4 rounded border-[#10152E]/25 bg-white accent-[#F47721]"
                       />
                       <span className="text-xs leading-relaxed text-[#737787]">
-                        I confirm I am representing my organisation and acknowledge the challenge
-                        dates ({CAMPAIGN_FACTS.challengeDates}), fee ({CAMPAIGN_FACTS.priceLabel}),
-                        and registration deadline ({CAMPAIGN_FACTS.registrationCloseText}).
+                        I confirm I represent my organisation and acknowledge the challenge dates (
+                        {CAMPAIGN_FACTS.challengeDates}), fee ({CAMPAIGN_FACTS.priceLabel}), and
+                        deadline ({CAMPAIGN_FACTS.registrationCloseText}).
                       </span>
                     </label>
                     {errors.consentAccepted && (
-                      <p className="mt-1.5 text-xs text-[#D92D27]">{errors.consentAccepted}</p>
+                      <p className="mt-1 text-xs text-[#D92D27]">{errors.consentAccepted}</p>
                     )}
                   </div>
 
@@ -768,8 +642,8 @@ export function RegistrationSection({preselectedEmployees}: RegistrationSectionP
                     {isSubmitting
                       ? 'Submitting Registration...'
                       : CAMPAIGN_CONFIG.registrationEndpoint
-                        ? 'REGISTER YOUR ORGANISATION'
-                        : 'PREVIEW ORGANISATION REGISTRATION'}
+                        ? 'Register Your Organisation'
+                        : 'Preview Organisation Registration'}
                   </button>
                 </form>
               )}

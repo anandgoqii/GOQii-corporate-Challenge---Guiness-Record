@@ -8,107 +8,31 @@ interface DemoEntry {
   rank: number;
   name: string;
   subLabel: string;
-  metricLabel: string;
   metricValue: string;
 }
 
 const DEMO_LEADERBOARDS: Record<LeaderboardTab, DemoEntry[]> = {
   individual: [
-    {
-      rank: 1,
-      name: 'Participant A (Sample)',
-      subLabel: 'Bengaluru · Operations',
-      metricLabel: 'Cumulative Steps',
-      metricValue: '3,18,450',
-    },
-    {
-      rank: 2,
-      name: 'Participant B (Sample)',
-      subLabel: 'Mumbai · Product',
-      metricLabel: 'Cumulative Steps',
-      metricValue: '3,09,120',
-    },
-    {
-      rank: 3,
-      name: 'Participant C (Sample)',
-      subLabel: 'Pune · Engineering',
-      metricLabel: 'Cumulative Steps',
-      metricValue: '3,02,880',
-    },
-    {
-      rank: 4,
-      name: 'Participant D (Sample)',
-      subLabel: 'Gurugram · Finance',
-      metricLabel: 'Cumulative Steps',
-      metricValue: '2,94,310',
-    },
+    {rank: 1, name: 'Participant A', subLabel: 'Bengaluru', metricValue: '3,18,450'},
+    {rank: 2, name: 'Participant B', subLabel: 'Mumbai', metricValue: '3,09,120'},
+    {rank: 3, name: 'Participant C', subLabel: 'Pune', metricValue: '3,02,880'},
   ],
   team: [
-    {
-      rank: 1,
-      name: 'Team Stride North (Sample)',
-      subLabel: '12 Members · Tech Division',
-      metricLabel: 'Team Avg Steps',
-      metricValue: '2,86,400',
-    },
-    {
-      rank: 2,
-      name: 'Team Pace Makers (Sample)',
-      subLabel: '10 Members · Client Delivery',
-      metricLabel: 'Team Avg Steps',
-      metricValue: '2,74,950',
-    },
-    {
-      rank: 3,
-      name: 'Team Momentum West (Sample)',
-      subLabel: '15 Members · Corporate HQ',
-      metricLabel: 'Team Avg Steps',
-      metricValue: '2,68,210',
-    },
-    {
-      rank: 4,
-      name: 'Team Morning Walkers (Sample)',
-      subLabel: '8 Members · People & Culture',
-      metricLabel: 'Team Avg Steps',
-      metricValue: '2,59,740',
-    },
+    {rank: 1, name: 'Team Stride North', subLabel: '12 Members', metricValue: '2,86,400'},
+    {rank: 2, name: 'Team Pace Makers', subLabel: '10 Members', metricValue: '2,74,950'},
+    {rank: 3, name: 'Team Momentum West', subLabel: '15 Members', metricValue: '2,68,210'},
   ],
   organisation: [
-    {
-      rank: 1,
-      name: 'Sample Organisation Alpha',
-      subLabel: '250 Employees · Averaged Score',
-      metricLabel: 'Avg Steps / Employee',
-      metricValue: '2,78,600',
-    },
-    {
-      rank: 2,
-      name: 'Sample Organisation Beta',
-      subLabel: '1,400 Employees · Averaged Score',
-      metricLabel: 'Avg Steps / Employee',
-      metricValue: '2,71,340',
-    },
-    {
-      rank: 3,
-      name: 'Sample Organisation Gamma',
-      subLabel: '620 Employees · Averaged Score',
-      metricLabel: 'Avg Steps / Employee',
-      metricValue: '2,64,980',
-    },
-    {
-      rank: 4,
-      name: 'Sample Organisation Delta',
-      subLabel: '3,200 Employees · Averaged Score',
-      metricLabel: 'Avg Steps / Employee',
-      metricValue: '2,52,190',
-    },
+    {rank: 1, name: 'Organisation Alpha', subLabel: '250 Employees', metricValue: '2,78,600'},
+    {rank: 2, name: 'Organisation Beta', subLabel: '1,400 Employees', metricValue: '2,71,340'},
+    {rank: 3, name: 'Organisation Gamma', subLabel: '620 Employees', metricValue: '2,64,980'},
   ],
 };
 
 const TABS: {id: LeaderboardTab; label: string; icon: typeof User}[] = [
-  {id: 'individual', label: 'Individual Leaderboard', icon: User},
-  {id: 'team', label: 'Team Leaderboard', icon: Users},
-  {id: 'organisation', label: 'Organisation Leaderboard', icon: Building2},
+  {id: 'individual', label: 'Individual', icon: User},
+  {id: 'team', label: 'Team', icon: Users},
+  {id: 'organisation', label: 'Organisation', icon: Building2},
 ];
 
 export function LeaderboardPreviewSection() {
@@ -118,28 +42,27 @@ export function LeaderboardPreviewSection() {
   return (
     <section
       id="leaderboard-preview"
-      className="border-t border-[#10152E]/10 bg-white py-20 sm:py-24 text-[#25283A]"
+      className="border-t border-[#10152E]/10 bg-white py-16 sm:py-20 text-[#25283A]"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <RevealBlock className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <RevealBlock className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
-              Interactive Preview · Demo Data Only
+              Leaderboard Preview
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#10152E]">
-              Live Leaderboard Experience
+              Fair Across Every Workplace Size
             </h2>
           </div>
           <p className="text-xs font-semibold tracking-wider uppercase text-[#737787]">
-            Sample Demo Preview (Not Real Participant Data)
+            Sample Demo View
           </p>
         </RevealBlock>
 
-        {/* Tab Selector */}
         <div
           role="tablist"
           aria-label="Leaderboard preview categories"
-          className="mt-8 flex flex-wrap gap-2 rounded-lg border border-[#10152E]/10 bg-[#F7F5EF] p-1.5"
+          className="mt-6 flex flex-wrap gap-2 rounded-lg border border-[#10152E]/10 bg-[#F7F5EF] p-1.5"
         >
           {TABS.map((tab) => {
             const Icon = tab.icon;
@@ -151,7 +74,7 @@ export function LeaderboardPreviewSection() {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex flex-1 min-w-[180px] min-h-[44px] items-center justify-center gap-2 rounded-md px-4 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
+                className={`flex flex-1 min-w-[120px] min-h-[42px] items-center justify-center gap-2 rounded-md px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
                   isSelected
                     ? 'bg-[#10152E] text-white shadow-sm'
                     : 'text-[#25283A] hover:bg-white/80'
@@ -164,22 +87,10 @@ export function LeaderboardPreviewSection() {
           })}
         </div>
 
-        {/* Fair Competition Rule Callout */}
-        <div className="mt-4 rounded-md border border-[#F2B544]/50 bg-[#F7F5EF] px-4 py-3 text-xs sm:text-sm text-[#10152E]">
-          {activeTab === 'organisation' ? (
-            <strong>
-              Scores are averaged by employee count to ensure fair competition across organisation
-              sizes.
-            </strong>
-          ) : (
-            <span>
-              Organisation rankings use averaged scores by employee count to ensure fair competition
-              across organisation sizes.
-            </span>
-          )}
-        </div>
+        <p className="mt-3 text-xs sm:text-sm font-medium text-[#25283A]">
+          Organisation leaderboard scores are averaged by employee count for fair competition.
+        </p>
 
-        {/* Leaderboard Rows */}
         <div
           role="tabpanel"
           className="mt-4 divide-y divide-[#10152E]/10 rounded-lg border border-[#10152E]/12 bg-white"
@@ -187,11 +98,11 @@ export function LeaderboardPreviewSection() {
           {entries.map((entry) => (
             <div
               key={`${activeTab}-${entry.rank}`}
-              className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6"
+              className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-6"
             >
               <div className="flex items-center gap-4 min-w-0">
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md font-display text-sm font-black tabular-nums ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-display text-xs font-black tabular-nums ${
                     entry.rank === 1
                       ? 'bg-[#F2B544]/20 text-[#10152E] border border-[#F2B544]'
                       : 'bg-[#F7F5EF] text-[#10152E]'
@@ -211,7 +122,7 @@ export function LeaderboardPreviewSection() {
                 <p className="font-display text-base sm:text-lg font-black text-[#10152E] tabular-nums">
                   {entry.metricValue}
                 </p>
-                <p className="text-[11px] font-medium text-[#737787]">{entry.metricLabel}</p>
+                <p className="text-[11px] text-[#737787]">Avg Steps</p>
               </div>
             </div>
           ))}

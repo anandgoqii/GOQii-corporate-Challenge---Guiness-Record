@@ -98,24 +98,23 @@ export function PlatformsSection() {
       className="border-t border-[#10152E]/10 bg-[#F7F5EF] py-16 sm:py-20 text-[#25283A]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealBlock className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <RevealBlock className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
-              Supported Step-Sync Platforms
+              Step Syncing
             </p>
             <h2 className="mt-2 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#10152E]">
-              Your Steps. Your Device. One Challenge.
+              Your Steps. Your Device.
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#737787]">
-            Sync daily steps seamlessly across supported health and wearable ecosystems—no extra
-            hardware required.
+            Sync daily steps automatically from leading health apps and wearables—no extra device
+            needed.
           </p>
         </RevealBlock>
 
-        {/* Horizontal logo strip on desktop, swipeable row on mobile */}
         <div
-          className="mt-8 flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0"
+          className="mt-8 flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           role="list"
           aria-label="Supported step tracking platforms"
         >
@@ -123,7 +122,7 @@ export function PlatformsSection() {
             <div
               key={platform.name}
               role="listitem"
-              className="flex min-w-[168px] snap-start items-center gap-3.5 rounded-lg border border-[#10152E]/10 bg-white px-4 py-4 shadow-[0_10px_28px_-16px_rgba(16,21,46,0.14)] lg:min-w-0"
+              className="flex min-w-[168px] snap-start items-center gap-3.5 rounded-lg border border-[#10152E]/10 bg-white px-4 py-4 lg:min-w-0"
             >
               <div className="shrink-0">{platform.renderIcon()}</div>
               <span className="font-display text-sm font-bold text-[#10152E] whitespace-nowrap">

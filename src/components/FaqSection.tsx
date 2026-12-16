@@ -20,15 +20,15 @@ export function FaqSection() {
   return (
     <section
       id="faqs"
-      className="border-t border-[#10152E]/10 bg-white py-20 sm:py-24 lg:py-28 text-[#25283A]"
+      className="border-t border-[#10152E]/10 bg-[#F7F5EF] py-20 sm:py-24 text-[#25283A]"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="text-left sm:text-center">
           <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#F47721]">
-            07 · Frequently Asked Questions
+            07 · FAQs
           </p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
-            Essential campaign answers.
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#10152E] [text-wrap:balance]">
+            Quick Answers.
           </h2>
         </RevealBlock>
 

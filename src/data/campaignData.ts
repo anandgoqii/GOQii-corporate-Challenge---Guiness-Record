@@ -1,7 +1,7 @@
 export interface ChallengeMetric {
   value: string;
-  label: string;
-  detail: string;
+  unit: string;
+  sublabel: string;
   targetNumber: number;
   prefix?: string;
   suffix?: string;
@@ -11,14 +11,13 @@ export interface ChallengeMetric {
 export interface RecordAttemptTitle {
   index: string;
   title: string;
-  description: string;
+  caption: string;
 }
 
 export interface ProcessStep {
   number: string;
   title: string;
   summary: string;
-  outcome: string;
 }
 
 export interface BenefitItem {
@@ -31,7 +30,6 @@ export interface RewardCarouselItem {
   index: string;
   name: string;
   label: string;
-  description: string;
   imageSrc?: string;
   imageAlt?: string;
   accentKind: 'photo' | 'speaker' | 'treadmill' | 'laptop' | 'more';
@@ -40,21 +38,19 @@ export interface RewardCarouselItem {
 export interface ManagementStage {
   index: string;
   title: string;
-  description: string;
+  caption: string;
 }
 
 export interface SecurityCredential {
   code: string;
   title: string;
   description: string;
-  verificationNote: string;
 }
 
 export interface EditionMilestone {
   edition: string;
   yearLabel: string;
   title: string;
-  description: string;
   isCurrent?: boolean;
 }
 
@@ -68,6 +64,7 @@ export const CAMPAIGN_ASSETS = {
   brandLogo: '/assets/goqii_challenge_logo.webp',
   heroGlobal: '/src/assets/images/hero_global_movement_1796987112466.jpg',
   heroGlobalVideo: '/assets/aistudio/Create_a_premium__cinematic_4K_b_43035171_VAl_f5a261fe.mp4',
+  campaignTeaserVideo: '/assets/aistudio/gcc-teaser_e7a910d7.mp4',
   challengeWalkers: '/src/assets/images/challenge_city_walkers_1796987112361.jpg',
   guinnessAttempt: '/assets/guinness_world_records_attempt.png',
   howWalkTracking: '/src/assets/images/how_walk_tracking_1796987113056.jpg',
@@ -76,6 +73,10 @@ export const CAMPAIGN_ASSETS = {
   rewardBullet: '/src/assets/images/reward_motorcycle_showcase_1797230737772.jpg',
   rewardIphoneDuo: '/src/assets/images/reward_smartphone_duo_1797230739831.jpg',
   rewardGold: '/src/assets/images/reward_gold_bullion_1797230737011.jpg',
+  rewardSpeakers: '/src/assets/images/reward_speakers_showcase_1797344043359.jpg',
+  rewardTreadmill: '/src/assets/images/reward_treadmill_showcase_1797344044704.jpg',
+  rewardLaptop: '/src/assets/images/reward_laptop_showcase_1797344042408.jpg',
+  rewardMore: '/src/assets/images/reward_milestone_collection_1797344044847.jpg',
 } as const;
 
 export const CAMPAIGN_FACTS = {
@@ -88,7 +89,6 @@ export const CAMPAIGN_FACTS = {
   dailyStepTarget: '10,000 steps',
   cumulativeStepTarget: '3,00,000 steps',
   organisationsReach: '150+ organisations across India',
-  employeeTarget: '1,00,000+ employees',
   prizePool: '₹50L+ Rewards',
   pricePerEmployee: 79,
   pricingLine: '₹79 per employee + GST · Registrations close 20 Jan 2027',
@@ -102,36 +102,34 @@ export const CAMPAIGN_FACTS = {
 
 export const CHALLENGE_METRICS: ChallengeMetric[] = [
   {
-    value: '30 Days',
-    label: '1 Feb – 2 Mar 2027',
-    detail: '30-day movement challenge across India running 1 February – 2 March 2027.',
+    value: '30',
+    unit: 'Days',
+    sublabel: '1 Feb – 2 Mar 2027',
     targetNumber: 30,
-    suffix: ' Days',
     format: 'plain',
   },
   {
-    value: '10,000 Steps',
-    label: 'Average Daily Target',
-    detail: 'Complete 3,00,000 steps in 30 days. Missed days can be made up.',
+    value: '10,000',
+    unit: 'Steps / Day',
+    sublabel: '3,00,000 steps · catch-up allowed',
     targetNumber: 10000,
-    suffix: ' Steps',
     format: 'en-US',
   },
   {
-    value: '150+ Organisations',
-    label: 'Across India',
-    detail: '150+ organisations across India uniting workforces behind one shared target.',
+    value: '150+',
+    unit: 'Organisations',
+    sublabel: 'Across India',
     targetNumber: 150,
-    suffix: '+ Organisations',
+    suffix: '+',
     format: 'plain',
   },
   {
-    value: '₹50L+ Rewards',
-    label: 'Prize Pool',
-    detail: 'Over ₹50 lakh+ in rewards including SUV bumper reward, top prizes, and milestones.',
+    value: '₹50L+',
+    unit: 'Rewards Pool',
+    sublabel: 'Prizes & honours',
     targetNumber: 50,
     prefix: '₹',
-    suffix: 'L+ Rewards',
+    suffix: 'L+',
     format: 'plain',
   },
 ];
@@ -140,65 +138,53 @@ export const RECORD_ATTEMPT_TITLES: RecordAttemptTitle[] = [
   {
     index: '01',
     title: 'Most participants in a 300,000 step challenge in one month',
-    description: 'Employees participate by completing 3,00,000 steps within 30 days.',
+    caption: '3,00,000 cumulative steps completed within 30 days.',
   },
   {
     index: '02',
     title: 'Most people to sign up for a wellness challenge in one month',
-    description:
-      'Based on organisations and registered employees participating in the challenge.',
+    caption: 'Combined registered participants across Indian workplaces.',
   },
 ];
 
-export const GWR_PARTICIPATION_BENEFITS: string[] = [
-  'Official Guinness World Records™ certificate for the organisation. Cost covered by GOQii.',
-  'Individual certificates downloadable from the Guinness World Records™ website. T&C apply.',
-  'Complete 3,00,000 steps in 30 days. Missed days can be made up.',
-  'Organisation leaderboard scores are averaged by employee count to ensure fair competition across organisations of different sizes.',
+export const GWR_CERTIFICATE_HIGHLIGHTS: string[] = [
+  'Official Guinness World Records™ organisation certificate (cost covered by GOQii).',
+  'Individual certificates downloadable on Guinness World Records™ website (T&C apply).',
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
-    title: 'REGISTER',
-    summary: 'Register before 20 Jan 2027 at ₹79 per employee + GST.',
-    outcome:
-      'Enrol your organisation before registrations close on 20 January 2027, confirm your participating employee count, and connect with GOQii onboarding.',
+    title: 'Register',
+    summary: 'Sign up before 20 Jan 2027 at ₹79 per employee + GST.',
   },
   {
     number: '02',
-    title: 'WALK',
-    summary: 'Complete 3,00,000 steps across 30 days (1 February – 2 March 2027).',
-    outcome:
-      'Employees sync daily steps from their supported health app toward an average of 10,000 steps a day. Missed days can be made up within the 30-day window.',
+    title: 'Walk',
+    summary: 'Hit 3,00,000 steps in 30 days—missed days can be made up.',
   },
   {
     number: '03',
-    title: 'MAKE HISTORY',
-    summary: 'Contribute to an official Guinness World Records™ attempt.',
-    outcome:
-      'Verified participation counts toward the two official Guinness World Records™ attempt titles and unlocks eligibility across ₹50L+ in rewards and recognition.',
+    title: 'Make History',
+    summary: 'Join the Guinness World Records™ attempt and unlock rewards.',
   },
 ];
 
 export const ORGANISATION_BENEFITS: BenefitItem[] = [
   {
     index: '01',
-    title: 'Complete 3,00,000 Steps in 30 Days — With Catch-Up Flexibility',
-    description:
-      'An average daily target of 10,000 steps across 1 February – 2 March 2027 where missed days can be made up, keeping every employee engaged all month.',
+    title: 'Healthier Teams',
+    description: 'Build lasting daily walking habits with flexible 30-day catch-up.',
   },
   {
     index: '02',
-    title: 'Fair Competition Across Organisation Sizes',
-    description:
-      'Organisation leaderboard scores are averaged by employee count to ensure fair competition between 150+ organisations across India of every scale.',
+    title: 'Stronger Connections',
+    description: 'Energise workplaces via leaderboards averaged fairly by employee count.',
   },
   {
     index: '03',
-    title: 'Official Guinness World Records™ Recognition',
-    description:
-      'Includes an official Guinness World Records™ certificate for the organisation (cost covered by GOQii), plus downloadable individual certificates (T&C apply).',
+    title: 'Shared Recognition',
+    description: 'Celebrate collective milestones and official record attempt pride.',
   },
 ];
 
@@ -207,8 +193,6 @@ export const REWARD_CAROUSEL_ITEMS: RewardCarouselItem[] = [
     index: '01',
     name: 'SUV Bumper Reward',
     label: 'Win an SUV',
-    description:
-      'Headline SUV bumper reward open to eligible participants who complete challenge milestones.',
     imageSrc: CAMPAIGN_ASSETS.rewardSuv,
     imageAlt: 'Midnight navy SUV parked on warm ivory stone studio floor',
     accentKind: 'photo',
@@ -217,8 +201,6 @@ export const REWARD_CAROUSEL_ITEMS: RewardCarouselItem[] = [
     index: '02',
     name: 'Sports Bike',
     label: 'First Prize',
-    description:
-      'First prize performance sports bike recognising standout individual step achievement.',
     imageSrc: CAMPAIGN_ASSETS.rewardBullet,
     imageAlt: 'Black and chrome sports bike displayed on warm ivory stone studio floor',
     accentKind: 'photo',
@@ -227,8 +209,6 @@ export const REWARD_CAROUSEL_ITEMS: RewardCarouselItem[] = [
     index: '03',
     name: 'iPhone Duo',
     label: 'Second Prize',
-    description:
-      'Second prize flagship smartphone duo awarded for top-tier challenge consistency.',
     imageSrc: CAMPAIGN_ASSETS.rewardIphoneDuo,
     imageAlt: 'Two titanium smartphones resting on a warm travertine stone plinth',
     accentKind: 'photo',
@@ -237,8 +217,6 @@ export const REWARD_CAROUSEL_ITEMS: RewardCarouselItem[] = [
     index: '04',
     name: '10g Gold',
     label: 'Third Prize',
-    description:
-      'Third prize 10g gold reward celebrating dedicated 30-day movement discipline.',
     imageSrc: CAMPAIGN_ASSETS.rewardGold,
     imageAlt: '10g 24K gold bar resting on a midnight navy linen presentation tray',
     accentKind: 'photo',
@@ -246,171 +224,154 @@ export const REWARD_CAROUSEL_ITEMS: RewardCarouselItem[] = [
   {
     index: '05',
     name: 'Premium Speakers',
-    label: 'Audio Rewards',
-    description:
-      'Studio-grade portable and home audio speakers featured across milestone winner tiers.',
-    accentKind: 'speaker',
+    label: 'Audio Reward',
+    imageSrc: CAMPAIGN_ASSETS.rewardSpeakers,
+    imageAlt: 'Matte black and brushed bronze portable and home speakers on warm travertine stone',
+    accentKind: 'photo',
   },
   {
     index: '06',
     name: 'Treadmill',
     label: 'Fitness Reward',
-    description:
-      'Home fitness treadmill supporting year-round indoor walking and daily step goals.',
-    accentKind: 'treadmill',
+    imageSrc: CAMPAIGN_ASSETS.rewardTreadmill,
+    imageAlt: 'Modern matte black and brushed aluminum home running treadmill on warm ivory stone floor',
+    accentKind: 'photo',
   },
   {
     index: '07',
     name: 'Laptop',
-    label: 'Productivity Reward',
-    description:
-      'High-performance laptop featured among the ₹50L+ campaign reward lineup.',
-    accentKind: 'laptop',
+    label: 'Tech Reward',
+    imageSrc: CAMPAIGN_ASSETS.rewardLaptop,
+    imageAlt: 'Sleek dark titanium laptop resting open on a warm travertine stone plinth',
+    accentKind: 'photo',
   },
   {
     index: '08',
     name: 'And More',
-    label: '₹50L+ Rewards Pool',
-    description:
-      'Additional fitness gear, milestone honours, and recognition across participating teams.',
-    accentKind: 'more',
+    label: '₹50L+ Rewards',
+    imageSrc: CAMPAIGN_ASSETS.rewardMore,
+    imageAlt: 'Curated lifestyle reward collection with smartwatch, headphones, bottle, and brass trophy plinth',
+    accentKind: 'photo',
   },
 ];
 
-export const REWARD_TERMS: string[] = [
-  'All rewards form part of the ₹50L+ prize pool for GOQii Corporate Challenge™ 2027 (1 February – 2 March 2027).',
-  'Eligibility for the SUV bumper reward (Win an SUV), ranked prizes (Sports bike – First Prize, iPhone Duo – Second Prize, 10g Gold – Third Prize), Premium speakers, Treadmill, Laptop, and additional rewards is governed by verified step compliance and official challenge rules.',
-  'Images are representational; exact reward variants, applicable statutory deductions (TDS where applicable), and official terms and conditions apply.',
-];
+export const REWARD_TERMS_SUMMARY =
+  '₹50L+ rewards pool governed by verified step compliance and official challenge rules. Images are representational; T&C apply.';
 
 export const MANAGEMENT_STAGES: ManagementStage[] = [
   {
     index: '01',
     title: 'Organisation onboarding',
-    description: 'Dedicated setup of your corporate workspace, hierarchy, and team structure.',
+    caption: 'Corporate workspace & team setup',
   },
   {
     index: '02',
     title: 'Employee onboarding',
-    description: 'Guided registration and device-sync instructions for employees across locations.',
+    caption: 'Guided sign-up & device sync',
   },
   {
     index: '03',
     title: 'Dedicated support desk',
-    description: 'Responsive participant and HR coordinator assistance throughout the 30 days.',
+    caption: 'HR & participant help throughout',
   },
   {
     index: '04',
     title: 'Ready-to-use communication creatives',
-    description: 'Launch mailers, posters, and internal campaign assets prepared for HR teams.',
+    caption: 'Launch mailers & office posters',
   },
   {
     index: '05',
-    title: 'Individual and team leaderboards',
-    description: 'Live daily rankings motivating friendly engagement across departments.',
+    title: 'Individual & team leaderboards',
+    caption: 'Live rankings across departments',
   },
   {
     index: '06',
     title: 'HR dashboard',
-    description: 'Clear aggregated participation insights without exposing private employee logs.',
+    caption: 'Aggregated engagement visibility',
   },
   {
     index: '07',
-    title: 'Guinness World Records™ submission coordination',
-    description: 'Structured evidence compilation aligned with official attempt guidelines.',
+    title: 'Guinness World Records™ coordination',
+    caption: 'Submission & verification support',
   },
   {
     index: '08',
-    title: 'Technology team monitoring unusual step spikes',
-    description: 'Automated and technical anomaly review to keep leaderboards fair and credible.',
+    title: 'Unusual step spike monitoring',
+    caption: 'Tech review for fair leaderboards',
   },
 ];
 
 export const SECURITY_CREDENTIALS: SecurityCredential[] = [
   {
     code: 'DPDP',
-    title: 'DPDP Act Alignment',
-    description:
-      'Consent-first participant workflows designed around India’s Digital Personal Data Protection framework.',
-    verificationNote: 'Confirm legal compliance wording prior to final launch.',
+    title: 'DPDP-Aligned Privacy',
+    description: 'Consent-first participant data handling.',
   },
   {
     code: 'ISO 27001',
-    title: 'ISO 27001 Information Security',
-    description:
-      'Structured information security management controls governing platform operations.',
-    verificationNote: 'Confirm current certificate scope before publishing.',
+    title: 'ISO 27001 Framework',
+    description: 'Structured information security controls.',
   },
   {
     code: 'SOC 2 Type II',
-    title: 'SOC 2 Type II Controls',
-    description:
-      'Operational security, availability, and confidentiality controls across backend infrastructure.',
-    verificationNote: 'Confirm active audit attestation details before publishing.',
+    title: 'SOC 2 Type II Architecture',
+    description: 'Safeguarded cloud availability and access.',
   },
   {
-    code: 'Privacy First',
-    title: 'HR sees only aggregated data.',
-    description:
-      'Organisational dashboards report participation rates and team averages—never raw personal health records.',
-    verificationNote: 'Core platform architecture guarantee.',
+    code: 'Aggregated Only',
+    title: 'HR sees only aggregated data',
+    description: 'Workplaces view team stats—never personal logs.',
   },
 ];
 
 export const FELICITATION_HIGHLIGHTS = [
   {
     index: '01',
-    title: 'Top 10 organisations recognised',
-    detail: 'Leading workplaces honoured across official post-challenge recognition announcements.',
+    title: 'Top 10 Organisations Recognised',
+    detail: 'Leading teams celebrated post-challenge.',
   },
   {
     index: '02',
-    title: 'Top 3 organisations receive global recognition',
-    detail: 'Standout podium organisations spotlighted across flagship campaign communications.',
+    title: 'Top 3 Global Recognition',
+    detail: 'Podium workplaces spotlighted across flagship channels.',
   },
   {
     index: '03',
-    title: 'Trophies and commemorative plaques',
-    detail: 'Bespoke physical trophies and commemorative plaques presented to winning workplaces.',
+    title: 'Trophies & Commemorative Plaques',
+    detail: 'Official physical awards for top organisations.',
   },
   {
     index: '04',
-    title: 'Grand finale and felicitation event',
-    detail: 'Celebratory post-challenge closing showcase uniting participating corporate leaders.',
+    title: 'Grand Finale & Felicitation Event',
+    detail: 'Live showcase honouring challenge champions.',
   },
 ] as const;
 
 export const PREVIOUS_EDITIONS: EditionMilestone[] = [
   {
     edition: 'Edition 01',
-    yearLabel: 'First Edition',
-    title: 'Corporate Movement Foundation',
-    description: 'Launched the multi-organisation corporate walking format across India.',
+    yearLabel: 'Chapter 1',
+    title: 'Corporate Launch',
   },
   {
     edition: 'Edition 02',
-    yearLabel: 'Second Edition',
-    title: 'Expanded Corporate Cohorts',
-    description: 'Grew multi-city workplace participation with department-level leaderboards.',
+    yearLabel: 'Chapter 2',
+    title: 'Multi-City Growth',
   },
   {
     edition: 'Edition 03',
-    yearLabel: 'Third Edition',
-    title: 'Multi-Platform Step Sync',
-    description: 'Broadened everyday tracking support across leading mobile and wearable ecosystems.',
+    yearLabel: 'Chapter 3',
+    title: 'App & Wearable Sync',
   },
   {
     edition: 'Edition 04',
-    yearLabel: 'Fourth Edition',
-    title: 'Pan-India Momentum',
-    description: 'Consolidated corporate wellbeing engagement ahead of the milestone 2027 edition.',
+    yearLabel: 'Chapter 4',
+    title: 'Pan-India Scale',
   },
   {
     edition: 'Edition 05',
-    yearLabel: '2027 Edition',
-    title: '150+ Organisations · Guinness World Records™ Attempt',
-    description:
-      'Fifth edition running 1 February – 2 March 2027 with 3,00,000 cumulative steps and ₹50L+ rewards.',
+    yearLabel: '2027',
+    title: 'Guinness World Records™ Attempt',
     isCurrent: true,
   },
 ];
@@ -418,75 +379,74 @@ export const PREVIOUS_EDITIONS: EditionMilestone[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-dates-pricing',
-    question: 'When is GOQii Corporate Challenge™ 2027 and what is the registration fee?',
+    question: 'When is the challenge and what is the fee?',
     answer:
-      'The 30-day challenge runs from 1 February – 2 March 2027. Registration is ₹79 per employee + GST, and registrations close on 20 January 2027 at 11:59 PM IST.',
+      'The 30-day challenge runs 1 February – 2 March 2027. Registration is ₹79 per employee + GST until 20 January 2027 (11:59 PM IST).',
   },
   {
     id: 'faq-gwr-titles',
     question: 'What are the two Guinness World Records™ titles?',
     answer:
-      'The official Guinness World Records™ attempt covers two categories: (1) Most participants in a 300,000 step challenge in one month (employees completing 3,00,000 steps within 30 days), and (2) Most people to sign up for a wellness challenge in one month (based on organisations and registered employees participating in the challenge).',
+      '(1) Most participants in a 300,000 step challenge in one month, and (2) Most people to sign up for a wellness challenge in one month.',
   },
   {
     id: 'faq-individual-cert',
-    question: 'How do employees receive their individual certificates?',
+    question: 'How do employees receive individual certificates?',
     answer:
-      'Individual certificates are downloadable directly from the Guinness World Records™ website upon meeting official attempt criteria. Standard Guinness World Records™ terms and conditions apply.',
+      'Eligible employees can download certificates from the Guinness World Records™ website subject to official attempt rules and T&C.',
   },
   {
     id: 'faq-org-cert',
-    question: 'Will the organisation receive an official certificate?',
+    question: 'Will our organisation receive an official certificate?',
     answer:
-      'Yes. Participating organisations receive an official Guinness World Records™ certificate for the organisation (subject to official attempt adjudication), with the certificate cost covered by GOQii.',
+      'Yes. Participating organisations receive an official Guinness World Records™ organisation certificate (subject to adjudication), covered by GOQii.',
   },
   {
     id: 'faq-data-protection',
-    question: 'How is employee data protected?',
+    question: 'How is employee privacy protected?',
     answer:
-      'The platform is built around privacy by design, aligning with DPDP, ISO 27001, and SOC 2 Type II security controls. HR dashboards show only aggregated participation and leaderboard metrics—never individual personal health logs.',
+      'Workflows align with DPDP, ISO 27001, and SOC 2 Type II security practices. HR dashboards show aggregated totals—never private employee health logs.',
   },
   {
     id: 'faq-platforms',
-    question: 'Which health and step-tracking platforms are supported?',
-    answer:
-      'Employees can sync steps from Apple Health, Google Fit, Health Connect, Samsung Health, Fitbit, and the GOQii app.',
+    question: 'Which step-tracking apps are supported?',
+    answer: 'Apple Health, Google Fit, Health Connect, Samsung Health, Fitbit, and the GOQii app.',
   },
   {
     id: 'faq-missed-steps',
     question: 'Can employees make up missed steps?',
     answer:
-      'Yes. The goal is 3,00,000 cumulative steps across 30 days (an average of 10,000 steps per day). Missed days can be made up on other days within the 1 February – 2 March 2027 window.',
+      'Yes. The 3,00,000-step goal spans 30 days (averaging 10,000/day), so missed days can be covered later in the month.',
   },
   {
     id: 'faq-leaderboard-calc',
-    question: 'How is the organisation leaderboard calculated?',
+    question: 'How is the organisation leaderboard scored?',
     answer:
-      'Organisation leaderboard scores are averaged by employee count to ensure fair competition across organisations of different sizes.',
+      'Organisation scores are averaged by employee count for fair competition across companies of any size.',
   },
   {
     id: 'faq-hr-role',
-    question: 'What does HR need to do during the challenge?',
+    question: 'What is HR’s role during the challenge?',
     answer:
-      'Very little day-to-day administration. After onboarding, HR simply shares ready-to-use communication creatives provided by GOQii and monitors aggregated engagement on the HR dashboard while GOQii handles operations.',
+      'Share GOQii’s ready-to-use creatives and track aggregated participation while GOQii manages onboarding, support, and operations.',
   },
   {
     id: 'faq-goqii-support',
-    question: 'What support does GOQii provide?',
+    question: 'What end-to-end support does GOQii provide?',
     answer:
-      'GOQii manages the challenge end to end: organisation and employee onboarding, a dedicated support desk, ready-to-use communication creatives, individual/team leaderboards, HR dashboard, Guinness World Records™ submission coordination, and technology monitoring of unusual step spikes.',
+      'Organisation and employee onboarding, support desk, communication kits, leaderboards, HR dashboard, GWR™ coordination, and step-spike monitoring.',
   },
   {
     id: 'faq-post-challenge',
-    question: 'What happens after the challenge ends?',
+    question: 'What happens after 2 March 2027?',
     answer:
-      'Top 10 organisations are recognised, the Top 3 organisations receive global recognition, trophies and commemorative plaques are presented, and eligible achievers are celebrated at the grand finale and felicitation event alongside ₹50L+ rewards.',
+      'Top 10 organisations are recognised, top 3 receive global recognition, trophies and plaques are awarded, and champions celebrate at the grand finale.',
   },
   {
     id: 'faq-rewards-list',
-    question: 'What rewards are included in the ₹50L+ prize pool?',
+    question: 'What is included in the ₹50L+ rewards pool?',
     answer:
-      'Rewards include the SUV bumper reward (Win an SUV), Sports bike (First prize), iPhone Duo (Second prize), 10g gold (Third prize), Premium speakers, Treadmill, Laptop, and additional milestone rewards, subject to official terms and conditions.',
+      'SUV bumper reward (Win an SUV), Sports bike (First prize), iPhone Duo (Second prize), 10g Gold (Third prize), Premium speakers, Treadmill, Laptop, and more. T&C apply.',
   },
 ];
 

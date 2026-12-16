@@ -1,91 +1,88 @@
 import {useEffect, useRef, useState} from 'react';
-import {ArrowRight, ChevronDown} from 'lucide-react';
-import {useReducedMotion} from 'motion/react';
-import {CAMPAIGN_ASSETS, CAMPAIGN_FACTS, CHALLENGE_METRICS} from '../data/campaignData';
+import {ArrowRight, Play} from 'lucide-react';
+import {CAMPAIGN_ASSETS, CAMPAIGN_FACTS} from '../data/campaignData';
 import {MediaFrame} from './MediaFrame';
 import {HeroParallax} from './MotionPrimitives';
 
+const HERO_VIDEO_PATH = '/assets/aistudio/Create_a_premium__cinematic_4K_b_43035171_VAl_f5a261fe.mp4';
+
 export function HeroSection() {
-  const prefersReducedMotion = useReducedMotion();
   const [videoFailed, setVideoFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
+  const attemptPlay = () => {
     const videoEl = videoRef.current;
-    if (!videoEl || prefersReducedMotion || videoFailed) {
+    if (!videoEl || videoFailed) {
       return;
     }
+    videoEl.defaultMuted = true;
     videoEl.muted = true;
     const playPromise = videoEl.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Browser autoplay policies may pause playback until interaction; poster stays visible.
+        // Poster remains visible if browser blocks autoplay prior to user interaction.
       });
     }
-  }, [prefersReducedMotion, videoFailed]);
+  };
+
+  useEffect(() => {
+    attemptPlay();
+  }, [videoFailed]);
 
   return (
     <section
       id="top"
       className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden bg-[#10152E]"
     >
-      {/* Background looping video with gentle parallax and poster fallback */}
+      {/* Looping campaign video in homepage banner background */}
       <HeroParallax className="absolute inset-0 z-0">
-        {prefersReducedMotion || videoFailed ? (
+        {videoFailed ? (
           <MediaFrame
             src={CAMPAIGN_ASSETS.heroGlobal}
             alt="Corporate colleagues walking together at sunrise during GOQii Corporate Challenge™ 2027"
             loading="eager"
             className="h-full w-full"
-            imgClassName="h-full w-full object-cover object-center opacity-80"
-            fallbackTitle="GOQii Corporate Challenge™ 2027"
+            imgClassName="h-full w-full object-cover object-center opacity-85"
+            fallbackTitle={CAMPAIGN_FACTS.name}
           />
         ) : (
           <video
             ref={videoRef}
-            className="h-full w-full object-cover object-center opacity-85"
+            className="h-full w-full object-cover object-center"
+            src={HERO_VIDEO_PATH}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
             poster={CAMPAIGN_ASSETS.heroGlobal}
+            onCanPlay={attemptPlay}
             onError={() => setVideoFailed(true)}
             aria-hidden="true"
           >
-            <source src={CAMPAIGN_ASSETS.heroGlobalVideo} type="video/mp4" />
+            <source src={HERO_VIDEO_PATH} type="video/mp4" />
           </video>
         )}
       </HeroParallax>
 
-      {/* Measured scrims ensuring crisp >= 4.5:1 text contrast over video */}
+      {/* Measured contrast scrims keeping video bright while ensuring crisp >= 4.5:1 text legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#10152E] via-[#10152E]/65 to-[#10152E]/40"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#10152E]/85 via-[#10152E]/35 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#10152E]/90 via-[#10152E]/50 to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#10152E]/75 via-[#10152E]/25 to-transparent"
       />
 
-      {/* Main editorial focal container */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-16 pb-12 sm:px-6 sm:pt-24 sm:pb-14 lg:px-8 lg:pt-28 lg:pb-16">
+      {/* Focused Editorial Hero Focal Point */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-20 pb-14 sm:px-6 sm:pt-24 sm:pb-16 lg:px-8 lg:pb-20">
         <div className="max-w-4xl">
-          {/* Unboxed typographic campaign kicker */}
-          <p className="mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium tracking-wide text-[#F2B544]">
-            <span>{CAMPAIGN_FACTS.name}</span>
-            <span aria-hidden="true" className="text-white/35">
-              ·
-            </span>
-            <span className="text-white/95">{CAMPAIGN_FACTS.challengeDates}</span>
-            <span aria-hidden="true" className="text-white/35">
-              ·
-            </span>
-            <span className="text-white/90">{CAMPAIGN_FACTS.guinnessTagline}</span>
+          <p className="mb-4 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#F2B544]">
+            {CAMPAIGN_FACTS.name} · {CAMPAIGN_FACTS.challengeDates}
           </p>
 
-          {/* Hero display headline */}
-          <h1 className="font-display text-[clamp(2.65rem,6vw,5.25rem)] font-black leading-[0.95] tracking-tight text-white [text-wrap:balance]">
+          <h1 className="font-display text-[clamp(1.65rem,3.85vw,3.3rem)] font-black leading-[1.02] tracking-tight text-white [text-wrap:balance]">
             ONE WORLD.
             <br />
             ONE CHALLENGE.
@@ -93,57 +90,36 @@ export function HeroSection() {
             ONE GIANT RECORD.
           </h1>
 
-          {/* Supporting copy */}
-          <p className="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-white/85">
-            Bring {CAMPAIGN_FACTS.organisationsReach} together through 30 days of movement, shared
-            ambition and an official Guinness World Records™ attempt.
+          <p className="mt-5 max-w-xl text-base sm:text-xl leading-relaxed text-white/90">
+            Unite Indian workplaces in a 30-day wellness movement and an official Guinness World
+            Records™ attempt.
           </p>
 
-          {/* Clean single pricing line */}
-          <p className="mt-4 text-sm sm:text-base font-bold tracking-wide text-[#F2B544]">
-            {CAMPAIGN_FACTS.pricingLine}
-          </p>
-
-          {/* Primary & Secondary CTAs */}
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
             <a
               href="#register"
               className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-[#F47721] px-7 py-3.5 text-xs sm:text-sm font-bold tracking-wider uppercase text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E06512] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47721]"
             >
-              <span>REGISTER YOUR ORGANISATION</span>
+              <span>Register Organisation</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
             <a
-              href="#challenge"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-white/30 bg-[#10152E]/55 px-7 py-3.5 text-xs sm:text-sm font-bold tracking-wider uppercase text-white whitespace-nowrap shrink-0 backdrop-blur-sm transition-colors duration-150 hover:border-white/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              href="#campaign-film"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md border border-white/35 bg-[#10152E]/55 px-7 py-3.5 text-xs sm:text-sm font-bold tracking-wider uppercase text-white whitespace-nowrap shrink-0 backdrop-blur-sm transition-colors duration-150 hover:border-white/70 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>DISCOVER THE CHALLENGE</span>
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+              <span>Watch Campaign Film</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Smooth architectural transition bridge into Warm Ivory (#F7F5EF) Section 2 */}
-      <div className="relative z-10 border-t border-white/10 bg-[#10152E]/90 backdrop-blur-md">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
-          {CHALLENGE_METRICS.map((metric) => (
-            <div key={metric.label} className="px-4 py-5 sm:px-6 lg:px-8">
-              <div className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white tabular-nums">
-                {metric.value}
-              </div>
-              <div className="mt-1 text-xs sm:text-sm font-medium text-white/70">
-                {metric.label}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div
-          aria-hidden="true"
-          className="h-10 w-full bg-gradient-to-b from-[#10152E] to-[#F7F5EF]"
-        />
-      </div>
+      {/* Smooth architectural fade into Warm Ivory (#F7F5EF) */}
+      <div
+        aria-hidden="true"
+        className="relative z-10 h-14 w-full bg-gradient-to-b from-transparent to-[#F7F5EF]"
+      />
     </section>
   );
 }
